@@ -309,6 +309,7 @@ class TransformerEncoder(nn.Module):
         super().__init__()
         self.max_len = max_len
         self.context = context
+        self.d_model = d_model
 
         self.input_proj = nn.Linear(num_features, d_model)
         self.pos_encoding = PositionalEncoding()
@@ -327,7 +328,7 @@ class TransformerEncoder(nn.Module):
         )
 
     def encode(self, x: torch.Tensor) -> torch.Tensor:
-        x = self.input_proj(x)
+        x = self.input_proj(x) * math.sqrt(self.d_model)
         x = self.pos_encoding(x)
         return self.layers(x)
 
