@@ -243,3 +243,45 @@ class SpecAugment:
 
         # (..., C, freq, T) -> (T, ..., C, freq)
         return x.movedim(-1, 0)
+
+
+@dataclass
+class GaussianNoise:
+    std: float = 0.05
+
+    def __call__(self, tensor: torch.Tensor) -> torch.Tensor:
+        return tensor + torch.randn_like(tensor) * self.std * tensor.std()
+
+
+@dataclass
+class ChannelDropout:
+    p: float = 0.1
+
+    def __call__(self, tensor: torch.Tensor) -> torch.Tensor:
+        mask = (torch.rand(tensor.shape[1:]) > self.p).to(tensor.dtype)
+        return tensor * mask
+
+
+@dataclass
+class TimeStretch:
+    min_rate: float = 0.9
+    max_rate: float = 1.1
+
+    def __call__(self, tensor: torch.Tensor) -> torch.Tensor:
+        rate = np.random.uniform(self.min_rate, self.max_rate)
+        T = tensor.shape[0]
+        new_T = int(T * rate)
+        x = tensor.reshape(T, -1).T.unsqueeze(0)
+        x = torch.nn.functional.interpolate(
+            x, size=new_T, mode="linear", align_corners=False)
+        return x.squeeze(0).T.reshape(new_T, *tensor.shape[1:])
+
+
+@dataclass
+class RandomFrequencyGain:
+    max_offset: float = 0.3
+
+    def __call__(self, tensor: torch.Tensor) -> torch.Tensor:
+        num_freqs = tensor.shape[-1]
+        offset = torch.empty(num_freqs).uniform_(-self.max_offset, self.max_offset)
+        return tensor + offset.to(tensor.dtype)
