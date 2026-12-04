@@ -1,0 +1,8 @@
+- model=lstm_ctc
+- user=single_user
+- trainer.accelerator=gpu
+- trainer.devices=1
+- trainer.max_epochs=40
+- +trainer.gradient_clip_val=1.0
+- module.bidirectional=false
+- module.hidden_size=448
