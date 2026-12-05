@@ -263,6 +263,16 @@ class ChannelDropout:
 
 
 @dataclass
+class SpecChannelDropout:
+    p: float = 0.1
+
+    def __call__(self, tensor: torch.Tensor) -> torch.Tensor:
+        drop = torch.rand(tensor.shape[1:3]) < self.p
+        fill = tensor.mean(dim=0, keepdim=True).expand_as(tensor)
+        return torch.where(drop[None, :, :, None], fill, tensor)
+
+
+@dataclass
 class TimeStretch:
     min_rate: float = 0.9
     max_rate: float = 1.1
