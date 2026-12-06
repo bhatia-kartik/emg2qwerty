@@ -1,2 +1,4 @@
 data/
 “*.ckpt”
+.vscode/
+__pycachce__/
