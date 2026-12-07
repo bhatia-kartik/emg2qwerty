@@ -1,0 +1,5 @@
+- model=conformer_ctc
+- user=single_user
+- trainer.accelerator=gpu
+- trainer.devices=1
+- dataset.root=emg2qwerty/data

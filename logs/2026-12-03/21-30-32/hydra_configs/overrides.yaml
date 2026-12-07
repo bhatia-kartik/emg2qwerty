@@ -1,0 +1,4 @@
+- model=conformer_ctc
+- user=single_user
+- trainer.accelerator=gpu
+- trainer.devices=1

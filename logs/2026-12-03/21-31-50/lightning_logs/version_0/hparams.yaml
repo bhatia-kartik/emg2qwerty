@@ -1,0 +1,19 @@
+in_features: 528
+conformer_dim: 192
+conformer_depth: 4
+conformer_heads: 4
+conformer_ffn_dim: 768
+conformer_kernel_size: 31
+optimizer:
+  _target_: torch.optim.Adam
+  lr: 0.001
+lr_scheduler:
+  scheduler:
+    _target_: pl_bolts.optimizers.lr_scheduler.LinearWarmupCosineAnnealingLR
+    warmup_epochs: 10
+    max_epochs: 150
+    warmup_start_lr: 1.0e-08
+    eta_min: 1.0e-06
+  interval: epoch
+decoder:
+  _target_: emg2qwerty.decoder.CTCGreedyDecoder

@@ -8,6 +8,7 @@ from collections.abc import Sequence
 
 import torch
 from torch import nn
+from torchaudio.models import Conformer
 
 
 class SpectrogramNorm(nn.Module):
@@ -278,3 +279,54 @@ class TDSConvEncoder(nn.Module):
 
     def forward(self, inputs: torch.Tensor) -> torch.Tensor:
         return self.tds_conv_blocks(inputs)  # (T, N, num_features)
+
+
+class ConformerEncoder(nn.Module):
+    """A conformer encoder as per "Conformer: Convolution-augmented Transformer
+    for Speech Recognition, Gulati et al" (https://arxiv.org/abs/2005.08100).
+
+    Args:
+        input_dim (int): ``input_dim``             for an input of shape (T, N, input_dim). The wrapped torchaudio model is
+            batch-first, so this module transposes inputs and returns them time-first.
+        num_heads (int): Number of attention heads.
+        ffn_dim (int): Dimension of the feedforward network.
+        num_layers (int): Number of conformer layers.
+        depthwise_conv_kernel_size (int): Odd kernel width for the convolution.
+
+    Returns encoded features with shape (T, N, input_dim) and their sequence
+    lengths with shape (N,).
+    """
+
+    def __init__(
+        self,
+        input_dim: int,
+        num_heads: int = 4,
+        ffn_dim: int = 256,
+        num_layers: int = 4,
+        depthwise_conv_kernel_size: int = 31,
+    ) -> None:
+        super().__init__()
+        if num_heads <= 0 or input_dim % num_heads != 0:
+            raise ValueError("num_heads must be positive and divide input_dim")
+        if depthwise_conv_kernel_size <= 0 or depthwise_conv_kernel_size % 2 == 0:
+            raise ValueError(
+                "depthwise_conv_kernel_size must be a positive odd integer"
+            )
+
+        self.conformer = Conformer(
+            input_dim=input_dim,
+            num_heads=num_heads,
+            ffn_dim=ffn_dim,
+            num_layers=num_layers,
+            depthwise_conv_kernel_size=depthwise_conv_kernel_size,
+        )
+
+    def forward(
+        self, inputs: torch.Tensor, lengths: torch.Tensor
+    ) -> tuple[torch.Tensor, torch.Tensor]:
+        # Torchaudio Conformer uses batch-first input; the rest of this project
+        # uses time-first tensors.
+        outputs, output_lengths = self.conformer(
+            inputs.transpose(0, 1), lengths.to(device=inputs.device)
+        )
+        return outputs.transpose(0, 1), output_lengths
