@@ -1,0 +1,9 @@
+Experiment,Total parameters
+cnn_lstm_aug_none_40,2.8 M
+cnn_lstm_ctc_aug_all_40,2.8 M
+cnn_lstm_ctc_aug_channel_dropout_40,2.8 M
+cnn_lstm_ctc_aug_freq_gain_40,2.8 M
+cnn_lstm_ctc_aug_noise_40,2.8 M
+cnn_lstm_ctc_aug_none_40,2.8 M
+cnn_lstm_ctc_aug_time_stretch_40,2.8 M
+tds_conv_ctc_log_spectrogram_40,5.3 M
