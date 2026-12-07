@@ -1,0 +1,8 @@
+- user=single_user
+- model=cnn_lstm_ctc
+- transforms=aug_none
+- trainer.accelerator=gpu
+- trainer.devices=1
+- trainer.max_epochs=40
+- batch_size=32
+- seed=1501

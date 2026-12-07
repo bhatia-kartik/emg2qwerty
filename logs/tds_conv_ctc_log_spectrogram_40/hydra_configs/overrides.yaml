@@ -1,0 +1,8 @@
+- user=single_user
+- model=tds_conv_ctc
+- transforms=log_spectrogram
+- trainer.accelerator=gpu
+- trainer.devices=1
+- trainer.max_epochs=40
+- batch_size=32
+- seed=1501

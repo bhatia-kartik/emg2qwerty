@@ -1,0 +1,6 @@
+- user=single_user
+- model=cnn_lstm_ctc
+- trainer.accelerator=gpu
+- trainer.devices=1
+- trainer.max_epochs=40
+- batch_size=32

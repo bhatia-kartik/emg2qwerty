@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/content/drive/MyDrive/emg2qwerty/emg2qwerty/train.py", line 14, in <module>
+    import hydra
+ModuleNotFoundError: No module named 'hydra'
