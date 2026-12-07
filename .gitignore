@@ -53,3 +53,21 @@ bids_data
 
 # LM
 wikitext-103-raw*
+
+# Training artifacts
+data/
+logs/
+.venv/
+__pycache__/
+*.pyc
+*.ckpt
+*.pth
+*.pt
+*.hdf5
+*.h5
+*.bin
+*.safetensors
+lightning_logs/
+.env
+.env.*
+rclone.conf

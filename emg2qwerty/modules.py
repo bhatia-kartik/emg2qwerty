@@ -9,6 +9,8 @@ from collections.abc import Sequence
 import torch
 from torch import nn
 
+import math
+
 
 class SpectrogramNorm(nn.Module):
     """A `torch.nn.Module` that applies 2D batch normalization over spectrogram
@@ -278,3 +280,69 @@ class TDSConvEncoder(nn.Module):
 
     def forward(self, inputs: torch.Tensor) -> torch.Tensor:
         return self.tds_conv_blocks(inputs)  # (T, N, num_features)
+
+class PositionalEncoding(nn.Module):
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        T, _, d_model = x.shape
+        position = torch.arange(T, device=x.device).unsqueeze(1)
+        div_term = torch.exp(
+            torch.arange(0, d_model, 2, device=x.device) * (-math.log(10000.0) / d_model)
+        )
+        pe = torch.zeros(T, 1, d_model, device=x.device)
+        pe[:, 0, 0::2] = torch.sin(position * div_term)
+        pe[:, 0, 1::2] = torch.cos(position * div_term)
+        return x + pe
+
+
+class TransformerEncoder(nn.Module):
+    def __init__(
+        self,
+        num_features: int,
+        d_model: int,
+        num_heads: int,
+        num_layers: int,
+        dim_feedforward: int,
+        dropout: float,
+        max_len: int,
+        context: int,
+    ) -> None:
+        super().__init__()
+        self.max_len = max_len
+        self.context = context
+        self.d_model = d_model
+
+        self.input_proj = nn.Linear(num_features, d_model)
+        self.pos_encoding = PositionalEncoding()
+        layer = nn.TransformerEncoderLayer(
+            d_model=d_model,
+            nhead=num_heads,
+            dim_feedforward=dim_feedforward,
+            dropout=dropout,
+            norm_first=True,
+        )
+        self.layers = nn.TransformerEncoder(
+            layer,
+            num_layers=num_layers,
+            norm=nn.LayerNorm(d_model),
+            enable_nested_tensor=False,
+        )
+
+    def encode(self, x: torch.Tensor) -> torch.Tensor:
+        x = self.input_proj(x) * math.sqrt(self.d_model)
+        x = self.pos_encoding(x)
+        return self.layers(x)
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        T = x.shape[0]
+        if T <= self.max_len:
+            return self.encode(x)
+
+        step = self.max_len - 2 * self.context
+        outputs = []
+        for start in range(0, T, step):
+            end = min(start + step, T)
+            left = max(0, start - self.context)
+            right = min(T, end + self.context)
+            out = self.encode(x[left:right])
+            outputs.append(out[start - left : end - left])
+        return torch.cat(outputs, dim=0)
