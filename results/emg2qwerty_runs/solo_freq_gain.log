@@ -1,0 +1,463 @@
+2026-12-04 09:05:03.632484: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2026-12-04 09:05:03.653026: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:467] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1796375103.676279   30483 cuda_dnn.cc:8579] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1796375103.683498   30483 cuda_blas.cc:1407] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+W0000 00:00:1796375103.701165   30483 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1796375103.701313   30483 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1796375103.701358   30483 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1796375103.701401   30483 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+2026-12-04 09:05:03.706754: I tensorflow/core/platform/cpu_feature_guard.cc:210] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F AVX512_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+[2026-12-04 09:05:16,144][__main__][INFO] - 
+Config:
+user: single_user
+dataset:
+  train:
+  - user: 89335547
+    session: 2021-06-03-1622765527-keystrokes-dca-study@1-0efbe614-9ae6-4131-9192-4398359b4f5f
+  - user: 89335547
+    session: 2021-06-02-1622681518-keystrokes-dca-study@1-0efbe614-9ae6-4131-9192-4398359b4f5f
+  - user: 89335547
+    session: 2021-06-04-1622863166-keystrokes-dca-study@1-0efbe614-9ae6-4131-9192-4398359b4f5f
+  - user: 89335547
+    session: 2021-07-22-1627003020-keystrokes-dca-study@1-0efbe614-9ae6-4131-9192-4398359b4f5f
+  - user: 89335547
+    session: 2021-07-21-1626916256-keystrokes-dca-study@1-0efbe614-9ae6-4131-9192-4398359b4f5f
+  - user: 89335547
+    session: 2021-07-22-1627004019-keystrokes-dca-study@1-0efbe614-9ae6-4131-9192-4398359b4f5f
+  - user: 89335547
+    session: 2021-06-05-1622885888-keystrokes-dca-study@1-0efbe614-9ae6-4131-9192-4398359b4f5f
+  - user: 89335547
+    session: 2021-06-02-1622679967-keystrokes-dca-study@1-0efbe614-9ae6-4131-9192-4398359b4f5f
+  - user: 89335547
+    session: 2021-06-03-1622764398-keystrokes-dca-study@1-0efbe614-9ae6-4131-9192-4398359b4f5f
+  - user: 89335547
+    session: 2021-07-21-1626917264-keystrokes-dca-study@1-0efbe614-9ae6-4131-9192-4398359b4f5f
+  - user: 89335547
+    session: 2021-06-05-1622889105-keystrokes-dca-study@1-0efbe614-9ae6-4131-9192-4398359b4f5f
+  - user: 89335547
+    session: 2021-06-03-1622766673-keystrokes-dca-study@1-0efbe614-9ae6-4131-9192-4398359b4f5f
+  - user: 89335547
+    session: 2021-06-04-1622861066-keystrokes-dca-study@1-0efbe614-9ae6-4131-9192-4398359b4f5f
+  - user: 89335547
+    session: 2021-07-22-1627001995-keystrokes-dca-study@1-0efbe614-9ae6-4131-9192-4398359b4f5f
+  - user: 89335547
+    session: 2021-06-05-1622884635-keystrokes-dca-study@1-0efbe614-9ae6-4131-9192-4398359b4f5f
+  - user: 89335547
+    session: 2021-07-21-1626915176-keystrokes-dca-study@1-0efbe614-9ae6-4131-9192-4398359b4f5f
+  val:
+  - user: 89335547
+    session: 2021-06-04-1622862148-keystrokes-dca-study@1-0efbe614-9ae6-4131-9192-4398359b4f5f
+  test:
+  - user: 89335547
+    session: 2021-06-02-1622682789-keystrokes-dca-study@1-0efbe614-9ae6-4131-9192-4398359b4f5f
+  root: /content/data
+to_tensor:
+  _target_: emg2qwerty.transforms.ToTensor
+  fields:
+  - emg_left
+  - emg_right
+band_rotation:
+  _target_: emg2qwerty.transforms.ForEach
+  transform:
+    _target_: emg2qwerty.transforms.RandomBandRotation
+    offsets:
+    - -1
+    - 0
+    - 1
+temporal_jitter:
+  _target_: emg2qwerty.transforms.TemporalAlignmentJitter
+  max_offset: 120
+logspec:
+  _target_: emg2qwerty.transforms.LogSpectrogram
+  n_fft: 64
+  hop_length: 16
+specaug:
+  _target_: emg2qwerty.transforms.SpecAugment
+  n_time_masks: 3
+  time_mask_param: 25
+  n_freq_masks: 2
+  freq_mask_param: 4
+freq_gain:
+  _target_: emg2qwerty.transforms.RandomFrequencyGain
+  max_offset: 0.3
+transforms:
+  train:
+  - ${to_tensor}
+  - ${logspec}
+  - ${freq_gain}
+  val:
+  - ${to_tensor}
+  - ${logspec}
+  test: ${transforms.val}
+module:
+  _target_: emg2qwerty.lightning.TDSConvCTCModule
+  in_features: 528
+  mlp_features:
+  - 384
+  block_channels:
+  - 24
+  - 24
+  - 24
+  - 24
+  kernel_width: 32
+datamodule:
+  _target_: emg2qwerty.lightning.WindowedEMGDataModule
+  window_length: 8000
+  padding:
+  - 1800
+  - 200
+optimizer:
+  _target_: torch.optim.Adam
+  lr: 0.001
+lr_scheduler:
+  scheduler:
+    _target_: pl_bolts.optimizers.lr_scheduler.LinearWarmupCosineAnnealingLR
+    warmup_epochs: 10
+    max_epochs: ${trainer.max_epochs}
+    warmup_start_lr: 1.0e-08
+    eta_min: 1.0e-06
+  interval: epoch
+decoder:
+  _target_: emg2qwerty.decoder.CTCGreedyDecoder
+seed: 1501
+batch_size: 32
+num_workers: 4
+train: true
+checkpoint: null
+monitor_metric: val/CER
+monitor_mode: min
+trainer:
+  accelerator: gpu
+  devices: 1
+  num_nodes: 1
+  max_epochs: 40
+  default_root_dir: ${hydra:runtime.output_dir}
+callbacks:
+- _target_: pytorch_lightning.callbacks.LearningRateMonitor
+- _target_: pytorch_lightning.callbacks.ModelCheckpoint
+  dirpath: ${hydra:runtime.output_dir}/checkpoints
+  monitor: ${monitor_metric}
+  mode: ${monitor_mode}
+  save_last: true
+  verbose: true
+
+Global seed set to 1501
+[2026-12-04 09:05:16,148][__main__][INFO] - Instantiating LightningModule {'_target_': 'emg2qwerty.lightning.TDSConvCTCModule', 'in_features': 528, 'mlp_features': [384], 'block_channels': [24, 24, 24, 24], 'kernel_width': 32}
+[2026-12-04 09:05:16,241][__main__][INFO] - Instantiating LightningDataModule {'_target_': 'emg2qwerty.lightning.WindowedEMGDataModule', 'window_length': 8000, 'padding': [1800, 200]}
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+IPU available: False, using: 0 IPUs
+HPU available: False, using: 0 HPUs
+Missing logger folder: /content/drive/MyDrive/emg2qwerty_runs/solo_freq_gain/lightning_logs
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0]
+/usr/local/lib/python3.12/dist-packages/pl_bolts/__init__.py:11: FutureWarning: In the future `np.object` will be defined as the corresponding NumPy scalar.
+  if not hasattr(numpy, tp_name):
+/usr/local/lib/python3.12/dist-packages/pl_bolts/__init__.py:11: FutureWarning: In the future `np.bool` will be defined as the corresponding NumPy scalar.
+  if not hasattr(numpy, tp_name):
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+/usr/local/lib/python3.12/dist-packages/pl_bolts/models/self_supervised/amdim/amdim_module.py:34: UnderReviewWarning: The feature generate_power_seq is currently marked under review. The compatibility with other Lightning projects is not guaranteed and API may change at any time. The API and functionality may change without warning in future releases. More details: https://lightning-bolts.readthedocs.io/en/latest/stability.html
+  "lr_options": generate_power_seq(LEARNING_RATE_CIFAR, 11),
+/usr/local/lib/python3.12/dist-packages/pl_bolts/models/self_supervised/amdim/amdim_module.py:92: UnderReviewWarning: The feature FeatureMapContrastiveTask is currently marked under review. The compatibility with other Lightning projects is not guaranteed and API may change at any time. The API and functionality may change without warning in future releases. More details: https://lightning-bolts.readthedocs.io/en/latest/stability.html
+  contrastive_task: Union[FeatureMapContrastiveTask] = FeatureMapContrastiveTask("01, 02, 11"),
+/usr/local/lib/python3.12/dist-packages/pl_bolts/losses/self_supervised_learning.py:228: UnderReviewWarning: The feature AmdimNCELoss is currently marked under review. The compatibility with other Lightning projects is not guaranteed and API may change at any time. The API and functionality may change without warning in future releases. More details: https://lightning-bolts.readthedocs.io/en/latest/stability.html
+  self.nce_loss = AmdimNCELoss(tclip)
+/usr/local/lib/python3.12/dist-packages/hydra/_internal/instantiate/_instantiate2.py:92: UnderReviewWarning: The feature LinearWarmupCosineAnnealingLR is currently marked under review. The compatibility with other Lightning projects is not guaranteed and API may change at any time. The API and functionality may change without warning in future releases. More details: https://lightning-bolts.readthedocs.io/en/latest/stability.html
+  return _target_(*args, **kwargs)
+
+  | Name     | Type       | Params
+----------------------------------------
+0 | model    | Sequential | 5.3 M 
+1 | ctc_loss | CTCLoss    | 0     
+2 | metrics  | ModuleDict | 0     
+----------------------------------------
+5.3 M     Trainable params
+0         Non-trainable params
+5.3 M     Total params
+21.173    Total estimated model params size (MB)
+Sanity Checking: 0it [00:00, ?it/s]/usr/lib/python3.12/multiprocessing/popen_fork.py:66: DeprecationWarning: This process (pid=30483) is multi-threaded, use of fork() may lead to deadlocks in the child.
+  self.pid = os.fork()
+Sanity Checking:   0%|          | 0/2 [00:00<?, ?it/s]Sanity Checking DataLoader 0:   0%|          | 0/2 [00:00<?, ?it/s]/usr/local/lib/python3.12/dist-packages/torch/nn/modules/conv.py:456: UserWarning: Plan failed with a cudnnException: CUDNN_BACKEND_EXECUTION_PLAN_DESCRIPTOR: cudnnFinalize Descriptor Failed cudnn_status: CUDNN_STATUS_NOT_SUPPORTED (Triggered internally at ../aten/src/ATen/native/cudnn/Conv_v8.cpp:919.)
+  return F.conv2d(input, weight, bias, self.stride,
+Sanity Checking DataLoader 0: 100%|██████████| 2/2 [00:00<00:00,  4.45it/s]                                                                           Training: 0it [00:00, ?it/s]Training:   0%|          | 0/127 [00:00<?, ?it/s]Epoch 0:   0%|          | 0/127 [00:00<?, ?it/s] /usr/local/lib/python3.12/dist-packages/torch/autograd/graph.py:744: UserWarning: Plan failed with a cudnnException: CUDNN_BACKEND_EXECUTION_PLAN_DESCRIPTOR: cudnnFinalize Descriptor Failed cudnn_status: CUDNN_STATUS_NOT_SUPPORTED (Triggered internally at ../aten/src/ATen/native/cudnn/Conv_v8.cpp:919.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+Epoch 0:  16%|█▌        | 20/127 [00:06<00:34,  3.11it/s]Epoch 0:  16%|█▌        | 20/127 [00:06<00:34,  3.07it/s, loss=117, v_num=0]Epoch 0:  31%|███▏      | 40/127 [00:11<00:24,  3.57it/s, loss=117, v_num=0]Epoch 0:  31%|███▏      | 40/127 [00:11<00:24,  3.54it/s, loss=129, v_num=0]Epoch 0:  47%|████▋     | 60/127 [00:15<00:17,  3.77it/s, loss=129, v_num=0]Epoch 0:  47%|████▋     | 60/127 [00:16<00:17,  3.74it/s, loss=125, v_num=0]Epoch 0:  63%|██████▎   | 80/127 [00:20<00:12,  3.87it/s, loss=125, v_num=0]Epoch 0:  63%|██████▎   | 80/127 [00:20<00:12,  3.85it/s, loss=118, v_num=0]Epoch 0:  79%|███████▊  | 100/127 [00:25<00:06,  3.94it/s, loss=118, v_num=0]Epoch 0:  79%|███████▊  | 100/127 [00:25<00:06,  3.92it/s, loss=131, v_num=0]Epoch 0:  94%|█████████▍| 120/127 [00:30<00:01,  3.98it/s, loss=131, v_num=0]Epoch 0:  94%|█████████▍| 120/127 [00:30<00:01,  3.97it/s, loss=125, v_num=0]
+Validation: 0it [00:00, ?it/s][A
+Validation:   0%|          | 0/7 [00:00<?, ?it/s][A
+Validation DataLoader 0:   0%|          | 0/7 [00:00<?, ?it/s][A
+Validation DataLoader 0: 100%|██████████| 7/7 [00:00<00:00,  7.48it/s][AEpoch 0: 100%|██████████| 127/127 [00:31<00:00,  3.98it/s, loss=125, v_num=0]Epoch 0: 100%|██████████| 127/127 [00:31<00:00,  3.98it/s, loss=125, v_num=0]
+                                                                      [AEpoch 0: 100%|██████████| 127/127 [00:31<00:00,  3.98it/s, loss=125, v_num=0]Epoch 0, global step 120: 'val/CER' reached 1444.81616 (best 1444.81616), saving model to '/content/drive/MyDrive/emg2qwerty_runs/solo_freq_gain/checkpoints/epoch=0-step=120.ckpt' as top 1
+Epoch 0:   0%|          | 0/127 [00:00<?, ?it/s, loss=125, v_num=0]          Epoch 1:   0%|          | 0/127 [00:00<?, ?it/s, loss=125, v_num=0]Epoch 1:  16%|█▌        | 20/127 [00:04<00:25,  4.26it/s, loss=125, v_num=0]Epoch 1:  16%|█▌        | 20/127 [00:04<00:25,  4.16it/s, loss=28.9, v_num=0]Epoch 1:  31%|███▏      | 40/127 [00:08<00:18,  4.60it/s, loss=28.9, v_num=0]Epoch 1:  31%|███▏      | 40/127 [00:08<00:19,  4.54it/s, loss=6.34, v_num=0]Epoch 1:  47%|████▋     | 60/127 [00:12<00:14,  4.71it/s, loss=6.34, v_num=0]Epoch 1:  47%|████▋     | 60/127 [00:12<00:14,  4.67it/s, loss=3.98, v_num=0]Epoch 1:  63%|██████▎   | 80/127 [00:16<00:09,  4.78it/s, loss=3.98, v_num=0]Epoch 1:  63%|██████▎   | 80/127 [00:16<00:09,  4.75it/s, loss=3.68, v_num=0]Epoch 1:  79%|███████▊  | 100/127 [00:20<00:05,  4.82it/s, loss=3.68, v_num=0]Epoch 1:  79%|███████▊  | 100/127 [00:20<00:05,  4.80it/s, loss=3.51, v_num=0]Epoch 1:  94%|█████████▍| 120/127 [00:24<00:01,  4.85it/s, loss=3.51, v_num=0]Epoch 1:  94%|█████████▍| 120/127 [00:24<00:01,  4.84it/s, loss=3.48, v_num=0]
+Validation: 0it [00:00, ?it/s][A
+Validation:   0%|          | 0/7 [00:00<?, ?it/s][A
+Validation DataLoader 0:   0%|          | 0/7 [00:00<?, ?it/s][A
+Validation DataLoader 0: 100%|██████████| 7/7 [00:00<00:00,  9.06it/s][AEpoch 1: 100%|██████████| 127/127 [00:26<00:00,  4.82it/s, loss=3.48, v_num=0]Epoch 1: 100%|██████████| 127/127 [00:26<00:00,  4.82it/s, loss=3.48, v_num=0]
+                                                                      [AEpoch 1: 100%|██████████| 127/127 [00:26<00:00,  4.81it/s, loss=3.48, v_num=0]Epoch 1, global step 240: 'val/CER' reached 100.00000 (best 100.00000), saving model to '/content/drive/MyDrive/emg2qwerty_runs/solo_freq_gain/checkpoints/epoch=1-step=240.ckpt' as top 1
+Epoch 1:   0%|          | 0/127 [00:00<?, ?it/s, loss=3.48, v_num=0]          Epoch 2:   0%|          | 0/127 [00:00<?, ?it/s, loss=3.48, v_num=0]Epoch 2:  16%|█▌        | 20/127 [00:04<00:24,  4.34it/s, loss=3.48, v_num=0]Epoch 2:  16%|█▌        | 20/127 [00:04<00:25,  4.25it/s, loss=3.48, v_num=0]Epoch 2:  31%|███▏      | 40/127 [00:08<00:18,  4.65it/s, loss=3.48, v_num=0]Epoch 2:  31%|███▏      | 40/127 [00:08<00:18,  4.59it/s, loss=3.43, v_num=0]Epoch 2:  47%|████▋     | 60/127 [00:12<00:14,  4.76it/s, loss=3.43, v_num=0]Epoch 2:  47%|████▋     | 60/127 [00:12<00:14,  4.72it/s, loss=3.4, v_num=0] Epoch 2:  63%|██████▎   | 80/127 [00:16<00:09,  4.82it/s, loss=3.4, v_num=0]Epoch 2:  63%|██████▎   | 80/127 [00:16<00:09,  4.79it/s, loss=3.35, v_num=0]Epoch 2:  79%|███████▊  | 100/127 [00:20<00:05,  4.85it/s, loss=3.35, v_num=0]Epoch 2:  79%|███████▊  | 100/127 [00:20<00:05,  4.83it/s, loss=3.29, v_num=0]Epoch 2:  94%|█████████▍| 120/127 [00:24<00:01,  4.88it/s, loss=3.29, v_num=0]Epoch 2:  94%|█████████▍| 120/127 [00:24<00:01,  4.86it/s, loss=3.28, v_num=0]
+Validation: 0it [00:00, ?it/s][A
+Validation:   0%|          | 0/7 [00:00<?, ?it/s][A
+Validation DataLoader 0:   0%|          | 0/7 [00:00<?, ?it/s][A
+Validation DataLoader 0: 100%|██████████| 7/7 [00:00<00:00,  8.37it/s][AEpoch 2: 100%|██████████| 127/127 [00:26<00:00,  4.85it/s, loss=3.28, v_num=0]Epoch 2: 100%|██████████| 127/127 [00:26<00:00,  4.85it/s, loss=3.28, v_num=0]
+                                                                      [AEpoch 2: 100%|██████████| 127/127 [00:26<00:00,  4.84it/s, loss=3.28, v_num=0]Epoch 2, global step 360: 'val/CER' was not in top 1
+Epoch 2:   0%|          | 0/127 [00:00<?, ?it/s, loss=3.28, v_num=0]          Epoch 3:   0%|          | 0/127 [00:00<?, ?it/s, loss=3.28, v_num=0]Epoch 3:  16%|█▌        | 20/127 [00:04<00:25,  4.23it/s, loss=3.28, v_num=0]Epoch 3:  16%|█▌        | 20/127 [00:04<00:25,  4.14it/s, loss=3.29, v_num=0]Epoch 3:  31%|███▏      | 40/127 [00:08<00:18,  4.58it/s, loss=3.29, v_num=0]Epoch 3:  31%|███▏      | 40/127 [00:08<00:19,  4.53it/s, loss=3.23, v_num=0]Epoch 3:  47%|████▋     | 60/127 [00:12<00:14,  4.71it/s, loss=3.23, v_num=0]Epoch 3:  47%|████▋     | 60/127 [00:12<00:14,  4.68it/s, loss=3.24, v_num=0]Epoch 3:  63%|██████▎   | 80/127 [00:16<00:09,  4.78it/s, loss=3.24, v_num=0]Epoch 3:  63%|██████▎   | 80/127 [00:16<00:09,  4.75it/s, loss=3.37, v_num=0]Epoch 3:  79%|███████▊  | 100/127 [00:20<00:05,  4.83it/s, loss=3.37, v_num=0]Epoch 3:  79%|███████▊  | 100/127 [00:20<00:05,  4.80it/s, loss=3.41, v_num=0]Epoch 3:  94%|█████████▍| 120/127 [00:24<00:01,  4.86it/s, loss=3.41, v_num=0]Epoch 3:  94%|█████████▍| 120/127 [00:24<00:01,  4.84it/s, loss=3.23, v_num=0]
+Validation: 0it [00:00, ?it/s][A
+Validation:   0%|          | 0/7 [00:00<?, ?it/s][A
+Validation DataLoader 0:   0%|          | 0/7 [00:00<?, ?it/s][A
+Validation DataLoader 0: 100%|██████████| 7/7 [00:00<00:00,  8.46it/s][AEpoch 3: 100%|██████████| 127/127 [00:26<00:00,  4.83it/s, loss=3.23, v_num=0]Epoch 3: 100%|██████████| 127/127 [00:26<00:00,  4.83it/s, loss=3.23, v_num=0]
+                                                                      [AEpoch 3: 100%|██████████| 127/127 [00:26<00:00,  4.83it/s, loss=3.23, v_num=0]Epoch 3, global step 480: 'val/CER' was not in top 1
+Epoch 3:   0%|          | 0/127 [00:00<?, ?it/s, loss=3.23, v_num=0]          Epoch 4:   0%|          | 0/127 [00:00<?, ?it/s, loss=3.23, v_num=0]Epoch 4:  16%|█▌        | 20/127 [00:04<00:24,  4.39it/s, loss=3.23, v_num=0]Epoch 4:  16%|█▌        | 20/127 [00:04<00:24,  4.29it/s, loss=3.3, v_num=0] Epoch 4:  31%|███▏      | 40/127 [00:08<00:18,  4.67it/s, loss=3.3, v_num=0]Epoch 4:  31%|███▏      | 40/127 [00:08<00:18,  4.62it/s, loss=3.26, v_num=0]Epoch 4:  47%|████▋     | 60/127 [00:12<00:14,  4.78it/s, loss=3.26, v_num=0]Epoch 4:  47%|████▋     | 60/127 [00:12<00:14,  4.74it/s, loss=3.2, v_num=0] Epoch 4:  63%|██████▎   | 80/127 [00:16<00:09,  4.83it/s, loss=3.2, v_num=0]Epoch 4:  63%|██████▎   | 80/127 [00:16<00:09,  4.80it/s, loss=3.16, v_num=0]Epoch 4:  79%|███████▊  | 100/127 [00:20<00:05,  4.86it/s, loss=3.16, v_num=0]Epoch 4:  79%|███████▊  | 100/127 [00:20<00:05,  4.84it/s, loss=3.15, v_num=0]Epoch 4:  94%|█████████▍| 120/127 [00:24<00:01,  4.89it/s, loss=3.15, v_num=0]Epoch 4:  94%|█████████▍| 120/127 [00:24<00:01,  4.87it/s, loss=3.18, v_num=0]
+Validation: 0it [00:00, ?it/s][A
+Validation:   0%|          | 0/7 [00:00<?, ?it/s][A
+Validation DataLoader 0:   0%|          | 0/7 [00:00<?, ?it/s][A
+Validation DataLoader 0: 100%|██████████| 7/7 [00:00<00:00,  7.87it/s][AEpoch 4: 100%|██████████| 127/127 [00:26<00:00,  4.85it/s, loss=3.18, v_num=0]Epoch 4: 100%|██████████| 127/127 [00:26<00:00,  4.85it/s, loss=3.18, v_num=0]
+                                                                      [AEpoch 4: 100%|██████████| 127/127 [00:26<00:00,  4.85it/s, loss=3.18, v_num=0]Epoch 4, global step 600: 'val/CER' was not in top 1
+Epoch 4:   0%|          | 0/127 [00:00<?, ?it/s, loss=3.18, v_num=0]          Epoch 5:   0%|          | 0/127 [00:00<?, ?it/s, loss=3.18, v_num=0]Epoch 5:  16%|█▌        | 20/127 [00:04<00:24,  4.33it/s, loss=3.18, v_num=0]Epoch 5:  16%|█▌        | 20/127 [00:04<00:25,  4.24it/s, loss=3.2, v_num=0] Epoch 5:  31%|███▏      | 40/127 [00:08<00:18,  4.64it/s, loss=3.2, v_num=0]Epoch 5:  31%|███▏      | 40/127 [00:08<00:18,  4.59it/s, loss=3.23, v_num=0]Epoch 5:  47%|████▋     | 60/127 [00:12<00:14,  4.76it/s, loss=3.23, v_num=0]Epoch 5:  47%|████▋     | 60/127 [00:12<00:14,  4.72it/s, loss=3.1, v_num=0] Epoch 5:  63%|██████▎   | 80/127 [00:16<00:09,  4.82it/s, loss=3.1, v_num=0]Epoch 5:  63%|██████▎   | 80/127 [00:16<00:09,  4.79it/s, loss=3.1, v_num=0]Epoch 5:  79%|███████▊  | 100/127 [00:20<00:05,  4.85it/s, loss=3.1, v_num=0]Epoch 5:  79%|███████▊  | 100/127 [00:20<00:05,  4.83it/s, loss=3.07, v_num=0]Epoch 5:  94%|█████████▍| 120/127 [00:24<00:01,  4.88it/s, loss=3.07, v_num=0]Epoch 5:  94%|█████████▍| 120/127 [00:24<00:01,  4.86it/s, loss=3.03, v_num=0]
+Validation: 0it [00:00, ?it/s][A
+Validation:   0%|          | 0/7 [00:00<?, ?it/s][A
+Validation DataLoader 0:   0%|          | 0/7 [00:00<?, ?it/s][A
+Validation DataLoader 0: 100%|██████████| 7/7 [00:00<00:00,  8.78it/s][AEpoch 5: 100%|██████████| 127/127 [00:26<00:00,  4.83it/s, loss=3.03, v_num=0]Epoch 5: 100%|██████████| 127/127 [00:26<00:00,  4.83it/s, loss=3.03, v_num=0]
+                                                                      [AEpoch 5: 100%|██████████| 127/127 [00:26<00:00,  4.83it/s, loss=3.03, v_num=0]Epoch 5, global step 720: 'val/CER' was not in top 1
+Epoch 5:   0%|          | 0/127 [00:00<?, ?it/s, loss=3.03, v_num=0]          Epoch 6:   0%|          | 0/127 [00:00<?, ?it/s, loss=3.03, v_num=0]Epoch 6:  16%|█▌        | 20/127 [00:04<00:24,  4.33it/s, loss=3.03, v_num=0]Epoch 6:  16%|█▌        | 20/127 [00:04<00:25,  4.24it/s, loss=3.05, v_num=0]Epoch 6:  31%|███▏      | 40/127 [00:08<00:18,  4.64it/s, loss=3.05, v_num=0]Epoch 6:  31%|███▏      | 40/127 [00:08<00:18,  4.59it/s, loss=2.99, v_num=0]Epoch 6:  47%|████▋     | 60/127 [00:12<00:14,  4.76it/s, loss=2.99, v_num=0]Epoch 6:  47%|████▋     | 60/127 [00:12<00:14,  4.72it/s, loss=3.06, v_num=0]Epoch 6:  63%|██████▎   | 80/127 [00:16<00:09,  4.81it/s, loss=3.06, v_num=0]Epoch 6:  63%|██████▎   | 80/127 [00:16<00:09,  4.78it/s, loss=3.01, v_num=0]Epoch 6:  79%|███████▊  | 100/127 [00:20<00:05,  4.85it/s, loss=3.01, v_num=0]Epoch 6:  79%|███████▊  | 100/127 [00:20<00:05,  4.83it/s, loss=3.15, v_num=0]Epoch 6:  94%|█████████▍| 120/127 [00:24<00:01,  4.88it/s, loss=3.15, v_num=0]Epoch 6:  94%|█████████▍| 120/127 [00:24<00:01,  4.86it/s, loss=3, v_num=0]   
+Validation: 0it [00:00, ?it/s][A
+Validation:   0%|          | 0/7 [00:00<?, ?it/s][A
+Validation DataLoader 0:   0%|          | 0/7 [00:00<?, ?it/s][A
+Validation DataLoader 0: 100%|██████████| 7/7 [00:00<00:00,  8.67it/s][AEpoch 6: 100%|██████████| 127/127 [00:26<00:00,  4.83it/s, loss=3, v_num=0]Epoch 6: 100%|██████████| 127/127 [00:26<00:00,  4.83it/s, loss=3, v_num=0]
+                                                                      [AEpoch 6: 100%|██████████| 127/127 [00:26<00:00,  4.83it/s, loss=3, v_num=0]Epoch 6, global step 840: 'val/CER' was not in top 1
+Epoch 6:   0%|          | 0/127 [00:00<?, ?it/s, loss=3, v_num=0]          Epoch 7:   0%|          | 0/127 [00:00<?, ?it/s, loss=3, v_num=0]Epoch 7:  16%|█▌        | 20/127 [00:04<00:25,  4.26it/s, loss=3, v_num=0]Epoch 7:  16%|█▌        | 20/127 [00:04<00:25,  4.17it/s, loss=2.98, v_num=0]Epoch 7:  31%|███▏      | 40/127 [00:08<00:18,  4.59it/s, loss=2.98, v_num=0]Epoch 7:  31%|███▏      | 40/127 [00:08<00:19,  4.54it/s, loss=2.92, v_num=0]Epoch 7:  47%|████▋     | 60/127 [00:12<00:14,  4.72it/s, loss=2.92, v_num=0]Epoch 7:  47%|████▋     | 60/127 [00:12<00:14,  4.68it/s, loss=3.01, v_num=0]Epoch 7:  63%|██████▎   | 80/127 [00:16<00:09,  4.79it/s, loss=3.01, v_num=0]Epoch 7:  63%|██████▎   | 80/127 [00:16<00:09,  4.76it/s, loss=2.99, v_num=0]Epoch 7:  79%|███████▊  | 100/127 [00:20<00:05,  4.83it/s, loss=2.99, v_num=0]Epoch 7:  79%|███████▊  | 100/127 [00:20<00:05,  4.81it/s, loss=2.95, v_num=0]Epoch 7:  94%|█████████▍| 120/127 [00:24<00:01,  4.86it/s, loss=2.95, v_num=0]Epoch 7:  94%|█████████▍| 120/127 [00:24<00:01,  4.84it/s, loss=2.89, v_num=0]
+Validation: 0it [00:00, ?it/s][A
+Validation:   0%|          | 0/7 [00:00<?, ?it/s][A
+Validation DataLoader 0:   0%|          | 0/7 [00:00<?, ?it/s][A
+Validation DataLoader 0: 100%|██████████| 7/7 [00:00<00:00,  8.30it/s][AEpoch 7: 100%|██████████| 127/127 [00:26<00:00,  4.82it/s, loss=2.89, v_num=0]Epoch 7: 100%|██████████| 127/127 [00:26<00:00,  4.81it/s, loss=2.89, v_num=0]
+                                                                      [AEpoch 7: 100%|██████████| 127/127 [00:26<00:00,  4.81it/s, loss=2.89, v_num=0]Epoch 7, global step 960: 'val/CER' was not in top 1
+Epoch 7:   0%|          | 0/127 [00:00<?, ?it/s, loss=2.89, v_num=0]          Epoch 8:   0%|          | 0/127 [00:00<?, ?it/s, loss=2.89, v_num=0]Epoch 8:  16%|█▌        | 20/127 [00:04<00:24,  4.29it/s, loss=2.89, v_num=0]Epoch 8:  16%|█▌        | 20/127 [00:04<00:25,  4.20it/s, loss=2.86, v_num=0]Epoch 8:  31%|███▏      | 40/127 [00:08<00:18,  4.62it/s, loss=2.86, v_num=0]Epoch 8:  31%|███▏      | 40/127 [00:08<00:19,  4.57it/s, loss=2.89, v_num=0]Epoch 8:  47%|████▋     | 60/127 [00:12<00:14,  4.74it/s, loss=2.89, v_num=0]Epoch 8:  47%|████▋     | 60/127 [00:12<00:14,  4.70it/s, loss=2.88, v_num=0]Epoch 8:  63%|██████▎   | 80/127 [00:16<00:09,  4.80it/s, loss=2.88, v_num=0]Epoch 8:  63%|██████▎   | 80/127 [00:16<00:09,  4.77it/s, loss=2.85, v_num=0]Epoch 8:  79%|███████▊  | 100/127 [00:20<00:05,  4.84it/s, loss=2.85, v_num=0]Epoch 8:  79%|███████▊  | 100/127 [00:20<00:05,  4.82it/s, loss=2.77, v_num=0]Epoch 8:  94%|█████████▍| 120/127 [00:24<00:01,  4.87it/s, loss=2.77, v_num=0]Epoch 8:  94%|█████████▍| 120/127 [00:24<00:01,  4.85it/s, loss=2.78, v_num=0]
+Validation: 0it [00:00, ?it/s][A
+Validation:   0%|          | 0/7 [00:00<?, ?it/s][A
+Validation DataLoader 0:   0%|          | 0/7 [00:00<?, ?it/s][A
+Validation DataLoader 0: 100%|██████████| 7/7 [00:00<00:00,  8.64it/s][AEpoch 8: 100%|██████████| 127/127 [00:26<00:00,  4.82it/s, loss=2.78, v_num=0]Epoch 8: 100%|██████████| 127/127 [00:26<00:00,  4.82it/s, loss=2.78, v_num=0]
+                                                                      [AEpoch 8: 100%|██████████| 127/127 [00:26<00:00,  4.82it/s, loss=2.78, v_num=0]Epoch 8, global step 1080: 'val/CER' was not in top 1
+Epoch 8:   0%|          | 0/127 [00:00<?, ?it/s, loss=2.78, v_num=0]          Epoch 9:   0%|          | 0/127 [00:00<?, ?it/s, loss=2.78, v_num=0]Epoch 9:  16%|█▌        | 20/127 [00:04<00:24,  4.36it/s, loss=2.78, v_num=0]Epoch 9:  16%|█▌        | 20/127 [00:04<00:25,  4.26it/s, loss=2.68, v_num=0]Epoch 9:  31%|███▏      | 40/127 [00:08<00:18,  4.66it/s, loss=2.68, v_num=0]Epoch 9:  31%|███▏      | 40/127 [00:08<00:18,  4.60it/s, loss=2.62, v_num=0]Epoch 9:  47%|████▋     | 60/127 [00:12<00:14,  4.77it/s, loss=2.62, v_num=0]Epoch 9:  47%|████▋     | 60/127 [00:12<00:14,  4.73it/s, loss=2.57, v_num=0]Epoch 9:  63%|██████▎   | 80/127 [00:16<00:09,  4.82it/s, loss=2.57, v_num=0]Epoch 9:  63%|██████▎   | 80/127 [00:16<00:09,  4.79it/s, loss=2.46, v_num=0]Epoch 9:  79%|███████▊  | 100/127 [00:20<00:05,  4.86it/s, loss=2.46, v_num=0]Epoch 9:  79%|███████▊  | 100/127 [00:20<00:05,  4.83it/s, loss=2.39, v_num=0]Epoch 9:  94%|█████████▍| 120/127 [00:24<00:01,  4.88it/s, loss=2.39, v_num=0]Epoch 9:  94%|█████████▍| 120/127 [00:24<00:01,  4.86it/s, loss=2.34, v_num=0]
+Validation: 0it [00:00, ?it/s][A
+Validation:   0%|          | 0/7 [00:00<?, ?it/s][A
+Validation DataLoader 0:   0%|          | 0/7 [00:00<?, ?it/s][A
+Validation DataLoader 0: 100%|██████████| 7/7 [00:00<00:00,  8.82it/s][AEpoch 9: 100%|██████████| 127/127 [00:26<00:00,  4.84it/s, loss=2.34, v_num=0]Epoch 9: 100%|██████████| 127/127 [00:26<00:00,  4.84it/s, loss=2.34, v_num=0]
+                                                                      [AEpoch 9: 100%|██████████| 127/127 [00:26<00:00,  4.84it/s, loss=2.34, v_num=0]Epoch 9, global step 1200: 'val/CER' reached 95.01551 (best 95.01551), saving model to '/content/drive/MyDrive/emg2qwerty_runs/solo_freq_gain/checkpoints/epoch=9-step=1200.ckpt' as top 1
+Epoch 9:   0%|          | 0/127 [00:00<?, ?it/s, loss=2.34, v_num=0]          Epoch 10:   0%|          | 0/127 [00:00<?, ?it/s, loss=2.34, v_num=0]Epoch 10:  16%|█▌        | 20/127 [00:04<00:25,  4.26it/s, loss=2.34, v_num=0]Epoch 10:  16%|█▌        | 20/127 [00:04<00:25,  4.17it/s, loss=2.3, v_num=0] Epoch 10:  31%|███▏      | 40/127 [00:08<00:18,  4.59it/s, loss=2.3, v_num=0]Epoch 10:  31%|███▏      | 40/127 [00:08<00:19,  4.54it/s, loss=2.29, v_num=0]Epoch 10:  47%|████▋     | 60/127 [00:12<00:14,  4.71it/s, loss=2.29, v_num=0]Epoch 10:  47%|████▋     | 60/127 [00:12<00:14,  4.67it/s, loss=2.2, v_num=0] Epoch 10:  63%|██████▎   | 80/127 [00:16<00:09,  4.78it/s, loss=2.2, v_num=0]Epoch 10:  63%|██████▎   | 80/127 [00:16<00:09,  4.75it/s, loss=2.2, v_num=0]Epoch 10:  79%|███████▊  | 100/127 [00:20<00:05,  4.82it/s, loss=2.2, v_num=0]Epoch 10:  79%|███████▊  | 100/127 [00:20<00:05,  4.80it/s, loss=2.1, v_num=0]Epoch 10:  94%|█████████▍| 120/127 [00:24<00:01,  4.85it/s, loss=2.1, v_num=0]Epoch 10:  94%|█████████▍| 120/127 [00:24<00:01,  4.84it/s, loss=2.11, v_num=0]
+Validation: 0it [00:00, ?it/s][A
+Validation:   0%|          | 0/7 [00:00<?, ?it/s][A
+Validation DataLoader 0:   0%|          | 0/7 [00:00<?, ?it/s][A
+Validation DataLoader 0: 100%|██████████| 7/7 [00:00<00:00,  8.62it/s][AEpoch 10: 100%|██████████| 127/127 [00:26<00:00,  4.81it/s, loss=2.11, v_num=0]Epoch 10: 100%|██████████| 127/127 [00:26<00:00,  4.81it/s, loss=2.11, v_num=0]
+                                                                      [AEpoch 10: 100%|██████████| 127/127 [00:26<00:00,  4.81it/s, loss=2.11, v_num=0]Epoch 10, global step 1320: 'val/CER' reached 89.92025 (best 89.92025), saving model to '/content/drive/MyDrive/emg2qwerty_runs/solo_freq_gain/checkpoints/epoch=10-step=1320.ckpt' as top 1
+Epoch 10:   0%|          | 0/127 [00:00<?, ?it/s, loss=2.11, v_num=0]          Epoch 11:   0%|          | 0/127 [00:00<?, ?it/s, loss=2.11, v_num=0]Epoch 11:  16%|█▌        | 20/127 [00:04<00:24,  4.36it/s, loss=2.11, v_num=0]Epoch 11:  16%|█▌        | 20/127 [00:04<00:25,  4.27it/s, loss=2.07, v_num=0]Epoch 11:  31%|███▏      | 40/127 [00:08<00:18,  4.66it/s, loss=2.07, v_num=0]Epoch 11:  31%|███▏      | 40/127 [00:08<00:18,  4.61it/s, loss=2.05, v_num=0]Epoch 11:  47%|████▋     | 60/127 [00:12<00:14,  4.77it/s, loss=2.05, v_num=0]Epoch 11:  47%|████▋     | 60/127 [00:12<00:14,  4.73it/s, loss=1.98, v_num=0]Epoch 11:  63%|██████▎   | 80/127 [00:16<00:09,  4.83it/s, loss=1.98, v_num=0]Epoch 11:  63%|██████▎   | 80/127 [00:16<00:09,  4.80it/s, loss=1.97, v_num=0]Epoch 11:  79%|███████▊  | 100/127 [00:20<00:05,  4.86it/s, loss=1.97, v_num=0]Epoch 11:  79%|███████▊  | 100/127 [00:20<00:05,  4.83it/s, loss=1.93, v_num=0]Epoch 11:  94%|█████████▍| 120/127 [00:24<00:01,  4.88it/s, loss=1.93, v_num=0]Epoch 11:  94%|█████████▍| 120/127 [00:24<00:01,  4.87it/s, loss=1.89, v_num=0]
+Validation: 0it [00:00, ?it/s][A
+Validation:   0%|          | 0/7 [00:00<?, ?it/s][A
+Validation DataLoader 0:   0%|          | 0/7 [00:00<?, ?it/s][A
+Validation DataLoader 0: 100%|██████████| 7/7 [00:00<00:00,  8.69it/s][AEpoch 11: 100%|██████████| 127/127 [00:26<00:00,  4.83it/s, loss=1.89, v_num=0]Epoch 11: 100%|██████████| 127/127 [00:26<00:00,  4.83it/s, loss=1.89, v_num=0]
+                                                                      [AEpoch 11: 100%|██████████| 127/127 [00:26<00:00,  4.83it/s, loss=1.89, v_num=0]Epoch 11, global step 1440: 'val/CER' reached 77.18210 (best 77.18210), saving model to '/content/drive/MyDrive/emg2qwerty_runs/solo_freq_gain/checkpoints/epoch=11-step=1440.ckpt' as top 1
+Epoch 11:   0%|          | 0/127 [00:00<?, ?it/s, loss=1.89, v_num=0]          Epoch 12:   0%|          | 0/127 [00:00<?, ?it/s, loss=1.89, v_num=0]Epoch 12:  16%|█▌        | 20/127 [00:04<00:24,  4.29it/s, loss=1.89, v_num=0]Epoch 12:  16%|█▌        | 20/127 [00:04<00:25,  4.20it/s, loss=1.83, v_num=0]Epoch 12:  31%|███▏      | 40/127 [00:08<00:18,  4.62it/s, loss=1.83, v_num=0]Epoch 12:  31%|███▏      | 40/127 [00:08<00:19,  4.56it/s, loss=1.77, v_num=0]Epoch 12:  47%|████▋     | 60/127 [00:12<00:14,  4.74it/s, loss=1.77, v_num=0]Epoch 12:  47%|████▋     | 60/127 [00:12<00:14,  4.70it/s, loss=1.78, v_num=0]Epoch 12:  63%|██████▎   | 80/127 [00:16<00:09,  4.80it/s, loss=1.78, v_num=0]Epoch 12:  63%|██████▎   | 80/127 [00:16<00:09,  4.77it/s, loss=1.77, v_num=0]Epoch 12:  79%|███████▊  | 100/127 [00:20<00:05,  4.84it/s, loss=1.77, v_num=0]Epoch 12:  79%|███████▊  | 100/127 [00:20<00:05,  4.82it/s, loss=1.79, v_num=0]Epoch 12:  94%|█████████▍| 120/127 [00:24<00:01,  4.87it/s, loss=1.79, v_num=0]Epoch 12:  94%|█████████▍| 120/127 [00:24<00:01,  4.85it/s, loss=1.76, v_num=0]
+Validation: 0it [00:00, ?it/s][A
+Validation:   0%|          | 0/7 [00:00<?, ?it/s][A
+Validation DataLoader 0:   0%|          | 0/7 [00:00<?, ?it/s][A
+Validation DataLoader 0: 100%|██████████| 7/7 [00:00<00:00,  8.26it/s][AEpoch 12: 100%|██████████| 127/127 [00:26<00:00,  4.83it/s, loss=1.76, v_num=0]Epoch 12: 100%|██████████| 127/127 [00:26<00:00,  4.83it/s, loss=1.76, v_num=0]
+                                                                      [AEpoch 12: 100%|██████████| 127/127 [00:26<00:00,  4.83it/s, loss=1.76, v_num=0]Epoch 12, global step 1560: 'val/CER' reached 66.59282 (best 66.59282), saving model to '/content/drive/MyDrive/emg2qwerty_runs/solo_freq_gain/checkpoints/epoch=12-step=1560.ckpt' as top 1
+Epoch 12:   0%|          | 0/127 [00:00<?, ?it/s, loss=1.76, v_num=0]          Epoch 13:   0%|          | 0/127 [00:00<?, ?it/s, loss=1.76, v_num=0]Epoch 13:  16%|█▌        | 20/127 [00:04<00:24,  4.30it/s, loss=1.76, v_num=0]Epoch 13:  16%|█▌        | 20/127 [00:04<00:25,  4.21it/s, loss=1.65, v_num=0]Epoch 13:  31%|███▏      | 40/127 [00:08<00:18,  4.63it/s, loss=1.65, v_num=0]Epoch 13:  31%|███▏      | 40/127 [00:08<00:19,  4.57it/s, loss=1.68, v_num=0]Epoch 13:  47%|████▋     | 60/127 [00:12<00:14,  4.75it/s, loss=1.68, v_num=0]Epoch 13:  47%|████▋     | 60/127 [00:12<00:14,  4.71it/s, loss=1.65, v_num=0]Epoch 13:  63%|██████▎   | 80/127 [00:16<00:09,  4.81it/s, loss=1.65, v_num=0]Epoch 13:  63%|██████▎   | 80/127 [00:16<00:09,  4.78it/s, loss=1.67, v_num=0]Epoch 13:  79%|███████▊  | 100/127 [00:20<00:05,  4.85it/s, loss=1.67, v_num=0]Epoch 13:  79%|███████▊  | 100/127 [00:20<00:05,  4.82it/s, loss=1.61, v_num=0]Epoch 13:  94%|█████████▍| 120/127 [00:24<00:01,  4.87it/s, loss=1.61, v_num=0]Epoch 13:  94%|█████████▍| 120/127 [00:24<00:01,  4.86it/s, loss=1.56, v_num=0]
+Validation: 0it [00:00, ?it/s][A
+Validation:   0%|          | 0/7 [00:00<?, ?it/s][A
+Validation DataLoader 0:   0%|          | 0/7 [00:00<?, ?it/s][A
+Validation DataLoader 0: 100%|██████████| 7/7 [00:00<00:00,  8.51it/s][AEpoch 13: 100%|██████████| 127/127 [00:26<00:00,  4.84it/s, loss=1.56, v_num=0]Epoch 13: 100%|██████████| 127/127 [00:26<00:00,  4.84it/s, loss=1.56, v_num=0]
+                                                                      [AEpoch 13: 100%|██████████| 127/127 [00:26<00:00,  4.84it/s, loss=1.56, v_num=0]Epoch 13, global step 1680: 'val/CER' reached 60.21267 (best 60.21267), saving model to '/content/drive/MyDrive/emg2qwerty_runs/solo_freq_gain/checkpoints/epoch=13-step=1680.ckpt' as top 1
+Epoch 13:   0%|          | 0/127 [00:00<?, ?it/s, loss=1.56, v_num=0]          Epoch 14:   0%|          | 0/127 [00:00<?, ?it/s, loss=1.56, v_num=0]Epoch 14:  16%|█▌        | 20/127 [00:04<00:25,  4.27it/s, loss=1.56, v_num=0]Epoch 14:  16%|█▌        | 20/127 [00:04<00:25,  4.18it/s, loss=1.53, v_num=0]Epoch 14:  31%|███▏      | 40/127 [00:08<00:18,  4.60it/s, loss=1.53, v_num=0]Epoch 14:  31%|███▏      | 40/127 [00:08<00:19,  4.55it/s, loss=1.55, v_num=0]Epoch 14:  47%|████▋     | 60/127 [00:12<00:14,  4.72it/s, loss=1.55, v_num=0]Epoch 14:  47%|████▋     | 60/127 [00:12<00:14,  4.68it/s, loss=1.48, v_num=0]Epoch 14:  63%|██████▎   | 80/127 [00:16<00:09,  4.78it/s, loss=1.48, v_num=0]Epoch 14:  63%|██████▎   | 80/127 [00:16<00:09,  4.75it/s, loss=1.46, v_num=0]Epoch 14:  79%|███████▊  | 100/127 [00:20<00:05,  4.81it/s, loss=1.46, v_num=0]Epoch 14:  79%|███████▊  | 100/127 [00:20<00:05,  4.78it/s, loss=1.47, v_num=0]Epoch 14:  94%|█████████▍| 120/127 [00:24<00:01,  4.84it/s, loss=1.47, v_num=0]Epoch 14:  94%|█████████▍| 120/127 [00:24<00:01,  4.82it/s, loss=1.48, v_num=0]
+Validation: 0it [00:00, ?it/s][A
+Validation:   0%|          | 0/7 [00:00<?, ?it/s][A
+Validation DataLoader 0:   0%|          | 0/7 [00:00<?, ?it/s][A
+Validation DataLoader 0: 100%|██████████| 7/7 [00:00<00:00,  7.30it/s][AEpoch 14: 100%|██████████| 127/127 [00:26<00:00,  4.77it/s, loss=1.48, v_num=0]Epoch 14: 100%|██████████| 127/127 [00:26<00:00,  4.77it/s, loss=1.48, v_num=0]
+                                                                      [AEpoch 14: 100%|██████████| 127/127 [00:26<00:00,  4.77it/s, loss=1.48, v_num=0]Epoch 14, global step 1800: 'val/CER' reached 48.47142 (best 48.47142), saving model to '/content/drive/MyDrive/emg2qwerty_runs/solo_freq_gain/checkpoints/epoch=14-step=1800.ckpt' as top 1
+Epoch 14:   0%|          | 0/127 [00:00<?, ?it/s, loss=1.48, v_num=0]          Epoch 15:   0%|          | 0/127 [00:00<?, ?it/s, loss=1.48, v_num=0]Epoch 15:  16%|█▌        | 20/127 [00:04<00:26,  4.11it/s, loss=1.48, v_num=0]Epoch 15:  16%|█▌        | 20/127 [00:04<00:26,  4.02it/s, loss=1.4, v_num=0] Epoch 15:  31%|███▏      | 40/127 [00:08<00:19,  4.51it/s, loss=1.4, v_num=0]Epoch 15:  31%|███▏      | 40/127 [00:08<00:19,  4.46it/s, loss=1.38, v_num=0]Epoch 15:  47%|████▋     | 60/127 [00:12<00:14,  4.66it/s, loss=1.38, v_num=0]Epoch 15:  47%|████▋     | 60/127 [00:12<00:14,  4.63it/s, loss=1.38, v_num=0]Epoch 15:  63%|██████▎   | 80/127 [00:16<00:09,  4.74it/s, loss=1.38, v_num=0]Epoch 15:  63%|██████▎   | 80/127 [00:16<00:09,  4.71it/s, loss=1.38, v_num=0]Epoch 15:  79%|███████▊  | 100/127 [00:20<00:05,  4.78it/s, loss=1.38, v_num=0]Epoch 15:  79%|███████▊  | 100/127 [00:21<00:05,  4.76it/s, loss=1.35, v_num=0]Epoch 15:  94%|█████████▍| 120/127 [00:24<00:01,  4.82it/s, loss=1.35, v_num=0]Epoch 15:  94%|█████████▍| 120/127 [00:24<00:01,  4.80it/s, loss=1.4, v_num=0] 
+Validation: 0it [00:00, ?it/s][A
+Validation:   0%|          | 0/7 [00:00<?, ?it/s][A
+Validation DataLoader 0:   0%|          | 0/7 [00:00<?, ?it/s][A
+Validation DataLoader 0: 100%|██████████| 7/7 [00:00<00:00,  7.54it/s][AEpoch 15: 100%|██████████| 127/127 [00:26<00:00,  4.76it/s, loss=1.4, v_num=0]Epoch 15: 100%|██████████| 127/127 [00:26<00:00,  4.76it/s, loss=1.4, v_num=0]
+                                                                      [AEpoch 15: 100%|██████████| 127/127 [00:26<00:00,  4.76it/s, loss=1.4, v_num=0]Epoch 15, global step 1920: 'val/CER' reached 47.25299 (best 47.25299), saving model to '/content/drive/MyDrive/emg2qwerty_runs/solo_freq_gain/checkpoints/epoch=15-step=1920.ckpt' as top 1
+Epoch 15:   0%|          | 0/127 [00:00<?, ?it/s, loss=1.4, v_num=0]          Epoch 16:   0%|          | 0/127 [00:00<?, ?it/s, loss=1.4, v_num=0]Epoch 16:  16%|█▌        | 20/127 [00:04<00:25,  4.21it/s, loss=1.4, v_num=0]Epoch 16:  16%|█▌        | 20/127 [00:04<00:25,  4.12it/s, loss=1.29, v_num=0]Epoch 16:  31%|███▏      | 40/127 [00:08<00:19,  4.55it/s, loss=1.29, v_num=0]Epoch 16:  31%|███▏      | 40/127 [00:08<00:19,  4.50it/s, loss=1.3, v_num=0] Epoch 16:  47%|████▋     | 60/127 [00:12<00:14,  4.67it/s, loss=1.3, v_num=0]Epoch 16:  47%|████▋     | 60/127 [00:12<00:14,  4.63it/s, loss=1.25, v_num=0]Epoch 16:  63%|██████▎   | 80/127 [00:16<00:09,  4.72it/s, loss=1.25, v_num=0]Epoch 16:  63%|██████▎   | 80/127 [00:17<00:10,  4.69it/s, loss=1.28, v_num=0]Epoch 16:  79%|███████▊  | 100/127 [00:20<00:05,  4.76it/s, loss=1.28, v_num=0]Epoch 16:  79%|███████▊  | 100/127 [00:21<00:05,  4.74it/s, loss=1.25, v_num=0]Epoch 16:  94%|█████████▍| 120/127 [00:25<00:01,  4.80it/s, loss=1.25, v_num=0]Epoch 16:  94%|█████████▍| 120/127 [00:25<00:01,  4.78it/s, loss=1.27, v_num=0]
+Validation: 0it [00:00, ?it/s][A
+Validation:   0%|          | 0/7 [00:00<?, ?it/s][A
+Validation DataLoader 0:   0%|          | 0/7 [00:00<?, ?it/s][A
+Validation DataLoader 0: 100%|██████████| 7/7 [00:00<00:00,  8.53it/s][AEpoch 16: 100%|██████████| 127/127 [00:26<00:00,  4.75it/s, loss=1.27, v_num=0]Epoch 16: 100%|██████████| 127/127 [00:26<00:00,  4.75it/s, loss=1.27, v_num=0]
+                                                                      [AEpoch 16: 100%|██████████| 127/127 [00:26<00:00,  4.75it/s, loss=1.27, v_num=0]Epoch 16, global step 2040: 'val/CER' reached 42.29065 (best 42.29065), saving model to '/content/drive/MyDrive/emg2qwerty_runs/solo_freq_gain/checkpoints/epoch=16-step=2040.ckpt' as top 1
+Epoch 16:   0%|          | 0/127 [00:00<?, ?it/s, loss=1.27, v_num=0]          Epoch 17:   0%|          | 0/127 [00:00<?, ?it/s, loss=1.27, v_num=0]Epoch 17:  16%|█▌        | 20/127 [00:04<00:25,  4.19it/s, loss=1.27, v_num=0]Epoch 17:  16%|█▌        | 20/127 [00:04<00:26,  4.10it/s, loss=1.19, v_num=0]Epoch 17:  31%|███▏      | 40/127 [00:08<00:19,  4.56it/s, loss=1.19, v_num=0]Epoch 17:  31%|███▏      | 40/127 [00:08<00:19,  4.50it/s, loss=1.17, v_num=0]Epoch 17:  47%|████▋     | 60/127 [00:12<00:14,  4.69it/s, loss=1.17, v_num=0]Epoch 17:  47%|████▋     | 60/127 [00:12<00:14,  4.65it/s, loss=1.21, v_num=0]Epoch 17:  63%|██████▎   | 80/127 [00:16<00:09,  4.73it/s, loss=1.21, v_num=0]Epoch 17:  63%|██████▎   | 80/127 [00:16<00:09,  4.71it/s, loss=1.17, v_num=0]Epoch 17:  79%|███████▊  | 100/127 [00:20<00:05,  4.78it/s, loss=1.17, v_num=0]Epoch 17:  79%|███████▊  | 100/127 [00:21<00:05,  4.76it/s, loss=1.16, v_num=0]Epoch 17:  94%|█████████▍| 120/127 [00:24<00:01,  4.82it/s, loss=1.16, v_num=0]Epoch 17:  94%|█████████▍| 120/127 [00:24<00:01,  4.80it/s, loss=1.18, v_num=0]
+Validation: 0it [00:00, ?it/s][A
+Validation:   0%|          | 0/7 [00:00<?, ?it/s][A
+Validation DataLoader 0:   0%|          | 0/7 [00:00<?, ?it/s][A
+Validation DataLoader 0: 100%|██████████| 7/7 [00:00<00:00,  8.26it/s][AEpoch 17: 100%|██████████| 127/127 [00:26<00:00,  4.77it/s, loss=1.18, v_num=0]Epoch 17: 100%|██████████| 127/127 [00:26<00:00,  4.77it/s, loss=1.18, v_num=0]
+                                                                      [AEpoch 17: 100%|██████████| 127/127 [00:26<00:00,  4.77it/s, loss=1.18, v_num=0]Epoch 17, global step 2160: 'val/CER' reached 39.67656 (best 39.67656), saving model to '/content/drive/MyDrive/emg2qwerty_runs/solo_freq_gain/checkpoints/epoch=17-step=2160.ckpt' as top 1
+Epoch 17:   0%|          | 0/127 [00:00<?, ?it/s, loss=1.18, v_num=0]          Epoch 18:   0%|          | 0/127 [00:00<?, ?it/s, loss=1.18, v_num=0]Epoch 18:  16%|█▌        | 20/127 [00:04<00:24,  4.35it/s, loss=1.18, v_num=0]Epoch 18:  16%|█▌        | 20/127 [00:04<00:25,  4.26it/s, loss=1.13, v_num=0]Epoch 18:  31%|███▏      | 40/127 [00:08<00:18,  4.65it/s, loss=1.13, v_num=0]Epoch 18:  31%|███▏      | 40/127 [00:08<00:18,  4.60it/s, loss=1.15, v_num=0]Epoch 18:  47%|████▋     | 60/127 [00:12<00:14,  4.76it/s, loss=1.15, v_num=0]Epoch 18:  47%|████▋     | 60/127 [00:12<00:14,  4.72it/s, loss=1.12, v_num=0]Epoch 18:  63%|██████▎   | 80/127 [00:16<00:09,  4.81it/s, loss=1.12, v_num=0]Epoch 18:  63%|██████▎   | 80/127 [00:16<00:09,  4.78it/s, loss=1.09, v_num=0]Epoch 18:  79%|███████▊  | 100/127 [00:20<00:05,  4.84it/s, loss=1.09, v_num=0]Epoch 18:  79%|███████▊  | 100/127 [00:20<00:05,  4.82it/s, loss=1.11, v_num=0]Epoch 18:  94%|█████████▍| 120/127 [00:24<00:01,  4.87it/s, loss=1.11, v_num=0]Epoch 18:  94%|█████████▍| 120/127 [00:24<00:01,  4.85it/s, loss=1.12, v_num=0]
+Validation: 0it [00:00, ?it/s][A
+Validation:   0%|          | 0/7 [00:00<?, ?it/s][A
+Validation DataLoader 0:   0%|          | 0/7 [00:00<?, ?it/s][A
+Validation DataLoader 0: 100%|██████████| 7/7 [00:01<00:00,  6.74it/s][AEpoch 18: 100%|██████████| 127/127 [00:26<00:00,  4.80it/s, loss=1.12, v_num=0]Epoch 18: 100%|██████████| 127/127 [00:26<00:00,  4.80it/s, loss=1.12, v_num=0]
+                                                                      [AEpoch 18: 100%|██████████| 127/127 [00:26<00:00,  4.80it/s, loss=1.12, v_num=0]Epoch 18, global step 2280: 'val/CER' reached 38.83474 (best 38.83474), saving model to '/content/drive/MyDrive/emg2qwerty_runs/solo_freq_gain/checkpoints/epoch=18-step=2280.ckpt' as top 1
+Epoch 18:   0%|          | 0/127 [00:00<?, ?it/s, loss=1.12, v_num=0]          Epoch 19:   0%|          | 0/127 [00:00<?, ?it/s, loss=1.12, v_num=0]Epoch 19:  16%|█▌        | 20/127 [00:04<00:25,  4.25it/s, loss=1.12, v_num=0]Epoch 19:  16%|█▌        | 20/127 [00:04<00:25,  4.16it/s, loss=1.08, v_num=0]Epoch 19:  31%|███▏      | 40/127 [00:08<00:18,  4.59it/s, loss=1.08, v_num=0]Epoch 19:  31%|███▏      | 40/127 [00:08<00:19,  4.54it/s, loss=1.07, v_num=0]Epoch 19:  47%|████▋     | 60/127 [00:12<00:14,  4.70it/s, loss=1.07, v_num=0]Epoch 19:  47%|████▋     | 60/127 [00:12<00:14,  4.66it/s, loss=1.03, v_num=0]Epoch 19:  63%|██████▎   | 80/127 [00:16<00:09,  4.75it/s, loss=1.03, v_num=0]Epoch 19:  63%|██████▎   | 80/127 [00:16<00:09,  4.72it/s, loss=1.05, v_num=0]Epoch 19:  79%|███████▊  | 100/127 [00:20<00:05,  4.77it/s, loss=1.05, v_num=0]Epoch 19:  79%|███████▊  | 100/127 [00:21<00:05,  4.75it/s, loss=1.05, v_num=0]Epoch 19:  94%|█████████▍| 120/127 [00:24<00:01,  4.81it/s, loss=1.05, v_num=0]Epoch 19:  94%|█████████▍| 120/127 [00:25<00:01,  4.79it/s, loss=1.06, v_num=0]
+Validation: 0it [00:00, ?it/s][A
+Validation:   0%|          | 0/7 [00:00<?, ?it/s][A
+Validation DataLoader 0:   0%|          | 0/7 [00:00<?, ?it/s][A
+Validation DataLoader 0: 100%|██████████| 7/7 [00:00<00:00,  8.59it/s][AEpoch 19: 100%|██████████| 127/127 [00:26<00:00,  4.78it/s, loss=1.06, v_num=0]Epoch 19: 100%|██████████| 127/127 [00:26<00:00,  4.78it/s, loss=1.06, v_num=0]
+                                                                      [AEpoch 19: 100%|██████████| 127/127 [00:26<00:00,  4.78it/s, loss=1.06, v_num=0]Epoch 19, global step 2400: 'val/CER' reached 37.06247 (best 37.06247), saving model to '/content/drive/MyDrive/emg2qwerty_runs/solo_freq_gain/checkpoints/epoch=19-step=2400.ckpt' as top 1
+Epoch 19:   0%|          | 0/127 [00:00<?, ?it/s, loss=1.06, v_num=0]          Epoch 20:   0%|          | 0/127 [00:00<?, ?it/s, loss=1.06, v_num=0]Epoch 20:  16%|█▌        | 20/127 [00:04<00:24,  4.35it/s, loss=1.06, v_num=0]Epoch 20:  16%|█▌        | 20/127 [00:04<00:25,  4.26it/s, loss=1, v_num=0]   Epoch 20:  31%|███▏      | 40/127 [00:08<00:18,  4.64it/s, loss=1, v_num=0]Epoch 20:  31%|███▏      | 40/127 [00:08<00:18,  4.59it/s, loss=1.01, v_num=0]Epoch 20:  47%|████▋     | 60/127 [00:12<00:14,  4.75it/s, loss=1.01, v_num=0]Epoch 20:  47%|████▋     | 60/127 [00:12<00:14,  4.71it/s, loss=0.967, v_num=0]Epoch 20:  63%|██████▎   | 80/127 [00:16<00:09,  4.81it/s, loss=0.967, v_num=0]Epoch 20:  63%|██████▎   | 80/127 [00:16<00:09,  4.78it/s, loss=0.997, v_num=0]Epoch 20:  79%|███████▊  | 100/127 [00:20<00:05,  4.84it/s, loss=0.997, v_num=0]Epoch 20:  79%|███████▊  | 100/127 [00:20<00:05,  4.81it/s, loss=0.985, v_num=0]Epoch 20:  94%|█████████▍| 120/127 [00:24<00:01,  4.87it/s, loss=0.985, v_num=0]Epoch 20:  94%|█████████▍| 120/127 [00:24<00:01,  4.85it/s, loss=0.969, v_num=0]
+Validation: 0it [00:00, ?it/s][A
+Validation:   0%|          | 0/7 [00:00<?, ?it/s][A
+Validation DataLoader 0:   0%|          | 0/7 [00:00<?, ?it/s][A
+Validation DataLoader 0: 100%|██████████| 7/7 [00:00<00:00,  9.33it/s][AEpoch 20: 100%|██████████| 127/127 [00:26<00:00,  4.84it/s, loss=0.969, v_num=0]Epoch 20: 100%|██████████| 127/127 [00:26<00:00,  4.84it/s, loss=0.969, v_num=0]
+                                                                      [AEpoch 20: 100%|██████████| 127/127 [00:26<00:00,  4.84it/s, loss=0.969, v_num=0]Epoch 20, global step 2520: 'val/CER' reached 34.44838 (best 34.44838), saving model to '/content/drive/MyDrive/emg2qwerty_runs/solo_freq_gain/checkpoints/epoch=20-step=2520.ckpt' as top 1
+Epoch 20:   0%|          | 0/127 [00:00<?, ?it/s, loss=0.969, v_num=0]          Epoch 21:   0%|          | 0/127 [00:00<?, ?it/s, loss=0.969, v_num=0]Epoch 21:  16%|█▌        | 20/127 [00:04<00:25,  4.23it/s, loss=0.969, v_num=0]Epoch 21:  16%|█▌        | 20/127 [00:04<00:25,  4.15it/s, loss=0.935, v_num=0]Epoch 21:  31%|███▏      | 40/127 [00:08<00:19,  4.57it/s, loss=0.935, v_num=0]Epoch 21:  31%|███▏      | 40/127 [00:08<00:19,  4.52it/s, loss=0.966, v_num=0]Epoch 21:  47%|████▋     | 60/127 [00:12<00:14,  4.70it/s, loss=0.966, v_num=0]Epoch 21:  47%|████▋     | 60/127 [00:12<00:14,  4.66it/s, loss=0.986, v_num=0]Epoch 21:  63%|██████▎   | 80/127 [00:16<00:09,  4.77it/s, loss=0.986, v_num=0]Epoch 21:  63%|██████▎   | 80/127 [00:16<00:09,  4.74it/s, loss=0.965, v_num=0]Epoch 21:  79%|███████▊  | 100/127 [00:20<00:05,  4.80it/s, loss=0.965, v_num=0]Epoch 21:  79%|███████▊  | 100/127 [00:20<00:05,  4.78it/s, loss=0.977, v_num=0]Epoch 21:  94%|█████████▍| 120/127 [00:24<00:01,  4.83it/s, loss=0.977, v_num=0]Epoch 21:  94%|█████████▍| 120/127 [00:24<00:01,  4.81it/s, loss=0.96, v_num=0] 
+Validation: 0it [00:00, ?it/s][A
+Validation:   0%|          | 0/7 [00:00<?, ?it/s][A
+Validation DataLoader 0:   0%|          | 0/7 [00:00<?, ?it/s][A
+Validation DataLoader 0: 100%|██████████| 7/7 [00:00<00:00,  8.23it/s][AEpoch 21: 100%|██████████| 127/127 [00:26<00:00,  4.80it/s, loss=0.96, v_num=0]Epoch 21: 100%|██████████| 127/127 [00:26<00:00,  4.80it/s, loss=0.96, v_num=0]
+                                                                      [AEpoch 21: 100%|██████████| 127/127 [00:26<00:00,  4.80it/s, loss=0.96, v_num=0]Epoch 21, global step 2640: 'val/CER' was not in top 1
+Epoch 21:   0%|          | 0/127 [00:00<?, ?it/s, loss=0.96, v_num=0]          Epoch 22:   0%|          | 0/127 [00:00<?, ?it/s, loss=0.96, v_num=0]Epoch 22:  16%|█▌        | 20/127 [00:04<00:25,  4.24it/s, loss=0.96, v_num=0]Epoch 22:  16%|█▌        | 20/127 [00:04<00:25,  4.15it/s, loss=0.919, v_num=0]Epoch 22:  31%|███▏      | 40/127 [00:08<00:18,  4.58it/s, loss=0.919, v_num=0]Epoch 22:  31%|███▏      | 40/127 [00:08<00:19,  4.53it/s, loss=0.935, v_num=0]Epoch 22:  47%|████▋     | 60/127 [00:12<00:14,  4.71it/s, loss=0.935, v_num=0]Epoch 22:  47%|████▋     | 60/127 [00:12<00:14,  4.67it/s, loss=0.894, v_num=0]Epoch 22:  63%|██████▎   | 80/127 [00:16<00:09,  4.77it/s, loss=0.894, v_num=0]Epoch 22:  63%|██████▎   | 80/127 [00:16<00:09,  4.75it/s, loss=0.9, v_num=0]  Epoch 22:  79%|███████▊  | 100/127 [00:20<00:05,  4.82it/s, loss=0.9, v_num=0]Epoch 22:  79%|███████▊  | 100/127 [00:20<00:05,  4.80it/s, loss=0.912, v_num=0]Epoch 22:  94%|█████████▍| 120/127 [00:24<00:01,  4.85it/s, loss=0.912, v_num=0]Epoch 22:  94%|█████████▍| 120/127 [00:24<00:01,  4.83it/s, loss=0.89, v_num=0] 
+Validation: 0it [00:00, ?it/s][A
+Validation:   0%|          | 0/7 [00:00<?, ?it/s][A
+Validation DataLoader 0:   0%|          | 0/7 [00:00<?, ?it/s][A
+Validation DataLoader 0: 100%|██████████| 7/7 [00:00<00:00,  8.63it/s][AEpoch 22: 100%|██████████| 127/127 [00:26<00:00,  4.80it/s, loss=0.89, v_num=0]Epoch 22: 100%|██████████| 127/127 [00:26<00:00,  4.80it/s, loss=0.89, v_num=0]
+                                                                      [AEpoch 22: 100%|██████████| 127/127 [00:26<00:00,  4.80it/s, loss=0.89, v_num=0]Epoch 22, global step 2760: 'val/CER' reached 32.12229 (best 32.12229), saving model to '/content/drive/MyDrive/emg2qwerty_runs/solo_freq_gain/checkpoints/epoch=22-step=2760.ckpt' as top 1
+Epoch 22:   0%|          | 0/127 [00:00<?, ?it/s, loss=0.89, v_num=0]          Epoch 23:   0%|          | 0/127 [00:00<?, ?it/s, loss=0.89, v_num=0]Epoch 23:  16%|█▌        | 20/127 [00:04<00:24,  4.32it/s, loss=0.89, v_num=0]Epoch 23:  16%|█▌        | 20/127 [00:04<00:25,  4.23it/s, loss=0.828, v_num=0]Epoch 23:  31%|███▏      | 40/127 [00:08<00:18,  4.62it/s, loss=0.828, v_num=0]Epoch 23:  31%|███▏      | 40/127 [00:08<00:19,  4.56it/s, loss=0.86, v_num=0] Epoch 23:  47%|████▋     | 60/127 [00:12<00:14,  4.73it/s, loss=0.86, v_num=0]Epoch 23:  47%|████▋     | 60/127 [00:12<00:14,  4.69it/s, loss=0.804, v_num=0]Epoch 23:  63%|██████▎   | 80/127 [00:16<00:09,  4.80it/s, loss=0.804, v_num=0]Epoch 23:  63%|██████▎   | 80/127 [00:16<00:09,  4.77it/s, loss=0.859, v_num=0]Epoch 23:  79%|███████▊  | 100/127 [00:20<00:05,  4.83it/s, loss=0.859, v_num=0]Epoch 23:  79%|███████▊  | 100/127 [00:20<00:05,  4.81it/s, loss=0.867, v_num=0]Epoch 23:  94%|█████████▍| 120/127 [00:24<00:01,  4.86it/s, loss=0.867, v_num=0]Epoch 23:  94%|█████████▍| 120/127 [00:24<00:01,  4.84it/s, loss=0.914, v_num=0]
+Validation: 0it [00:00, ?it/s][A
+Validation:   0%|          | 0/7 [00:00<?, ?it/s][A
+Validation DataLoader 0:   0%|          | 0/7 [00:00<?, ?it/s][A
+Validation DataLoader 0: 100%|██████████| 7/7 [00:00<00:00,  8.39it/s][AEpoch 23: 100%|██████████| 127/127 [00:26<00:00,  4.82it/s, loss=0.914, v_num=0]Epoch 23: 100%|██████████| 127/127 [00:26<00:00,  4.82it/s, loss=0.914, v_num=0]
+                                                                      [AEpoch 23: 100%|██████████| 127/127 [00:26<00:00,  4.82it/s, loss=0.914, v_num=0]Epoch 23, global step 2880: 'val/CER' reached 31.10324 (best 31.10324), saving model to '/content/drive/MyDrive/emg2qwerty_runs/solo_freq_gain/checkpoints/epoch=23-step=2880.ckpt' as top 1
+Epoch 23:   0%|          | 0/127 [00:00<?, ?it/s, loss=0.914, v_num=0]          Epoch 24:   0%|          | 0/127 [00:00<?, ?it/s, loss=0.914, v_num=0]Epoch 24:  16%|█▌        | 20/127 [00:04<00:25,  4.27it/s, loss=0.914, v_num=0]Epoch 24:  16%|█▌        | 20/127 [00:04<00:25,  4.18it/s, loss=0.845, v_num=0]Epoch 24:  31%|███▏      | 40/127 [00:08<00:19,  4.55it/s, loss=0.845, v_num=0]Epoch 24:  31%|███▏      | 40/127 [00:08<00:19,  4.49it/s, loss=0.834, v_num=0]Epoch 24:  47%|████▋     | 60/127 [00:12<00:14,  4.66it/s, loss=0.834, v_num=0]Epoch 24:  47%|████▋     | 60/127 [00:12<00:14,  4.62it/s, loss=0.805, v_num=0]Epoch 24:  63%|██████▎   | 80/127 [00:16<00:09,  4.74it/s, loss=0.805, v_num=0]Epoch 24:  63%|██████▎   | 80/127 [00:16<00:09,  4.71it/s, loss=0.774, v_num=0]Epoch 24:  79%|███████▊  | 100/127 [00:20<00:05,  4.78it/s, loss=0.774, v_num=0]Epoch 24:  79%|███████▊  | 100/127 [00:21<00:05,  4.76it/s, loss=0.818, v_num=0]Epoch 24:  94%|█████████▍| 120/127 [00:24<00:01,  4.82it/s, loss=0.818, v_num=0]Epoch 24:  94%|█████████▍| 120/127 [00:24<00:01,  4.80it/s, loss=0.815, v_num=0]
+Validation: 0it [00:00, ?it/s][A
+Validation:   0%|          | 0/7 [00:00<?, ?it/s][A
+Validation DataLoader 0:   0%|          | 0/7 [00:00<?, ?it/s][A
+Validation DataLoader 0: 100%|██████████| 7/7 [00:00<00:00,  8.05it/s][AEpoch 24: 100%|██████████| 127/127 [00:26<00:00,  4.77it/s, loss=0.815, v_num=0]Epoch 24: 100%|██████████| 127/127 [00:26<00:00,  4.77it/s, loss=0.815, v_num=0]
+                                                                      [AEpoch 24: 100%|██████████| 127/127 [00:26<00:00,  4.77it/s, loss=0.815, v_num=0]Epoch 24, global step 3000: 'val/CER' was not in top 1
+Epoch 24:   0%|          | 0/127 [00:00<?, ?it/s, loss=0.815, v_num=0]          Epoch 25:   0%|          | 0/127 [00:00<?, ?it/s, loss=0.815, v_num=0]Epoch 25:  16%|█▌        | 20/127 [00:04<00:25,  4.22it/s, loss=0.815, v_num=0]Epoch 25:  16%|█▌        | 20/127 [00:04<00:25,  4.13it/s, loss=0.77, v_num=0] Epoch 25:  31%|███▏      | 40/127 [00:08<00:19,  4.55it/s, loss=0.77, v_num=0]Epoch 25:  31%|███▏      | 40/127 [00:08<00:19,  4.50it/s, loss=0.787, v_num=0]Epoch 25:  47%|████▋     | 60/127 [00:12<00:14,  4.68it/s, loss=0.787, v_num=0]Epoch 25:  47%|████▋     | 60/127 [00:12<00:14,  4.64it/s, loss=0.76, v_num=0] Epoch 25:  63%|██████▎   | 80/127 [00:16<00:09,  4.74it/s, loss=0.76, v_num=0]Epoch 25:  63%|██████▎   | 80/127 [00:16<00:09,  4.71it/s, loss=0.738, v_num=0]Epoch 25:  79%|███████▊  | 100/127 [00:20<00:05,  4.78it/s, loss=0.738, v_num=0]Epoch 25:  79%|███████▊  | 100/127 [00:21<00:05,  4.76it/s, loss=0.752, v_num=0]Epoch 25:  94%|█████████▍| 120/127 [00:24<00:01,  4.82it/s, loss=0.752, v_num=0]Epoch 25:  94%|█████████▍| 120/127 [00:25<00:01,  4.80it/s, loss=0.768, v_num=0]
+Validation: 0it [00:00, ?it/s][A
+Validation:   0%|          | 0/7 [00:00<?, ?it/s][A
+Validation DataLoader 0:   0%|          | 0/7 [00:00<?, ?it/s][A
+Validation DataLoader 0: 100%|██████████| 7/7 [00:00<00:00,  7.82it/s][AEpoch 25: 100%|██████████| 127/127 [00:26<00:00,  4.77it/s, loss=0.768, v_num=0]Epoch 25: 100%|██████████| 127/127 [00:26<00:00,  4.77it/s, loss=0.768, v_num=0]
+                                                                      [AEpoch 25: 100%|██████████| 127/127 [00:26<00:00,  4.77it/s, loss=0.768, v_num=0]Epoch 25, global step 3120: 'val/CER' reached 30.99247 (best 30.99247), saving model to '/content/drive/MyDrive/emg2qwerty_runs/solo_freq_gain/checkpoints/epoch=25-step=3120.ckpt' as top 1
+Epoch 25:   0%|          | 0/127 [00:00<?, ?it/s, loss=0.768, v_num=0]          Epoch 26:   0%|          | 0/127 [00:00<?, ?it/s, loss=0.768, v_num=0]Epoch 26:  16%|█▌        | 20/127 [00:04<00:25,  4.22it/s, loss=0.768, v_num=0]Epoch 26:  16%|█▌        | 20/127 [00:04<00:25,  4.14it/s, loss=0.699, v_num=0]Epoch 26:  31%|███▏      | 40/127 [00:08<00:19,  4.57it/s, loss=0.699, v_num=0]Epoch 26:  31%|███▏      | 40/127 [00:08<00:19,  4.51it/s, loss=0.73, v_num=0] Epoch 26:  47%|████▋     | 60/127 [00:12<00:14,  4.69it/s, loss=0.73, v_num=0]Epoch 26:  47%|████▋     | 60/127 [00:12<00:14,  4.65it/s, loss=0.754, v_num=0]Epoch 26:  63%|██████▎   | 80/127 [00:16<00:09,  4.75it/s, loss=0.754, v_num=0]Epoch 26:  63%|██████▎   | 80/127 [00:16<00:09,  4.72it/s, loss=0.744, v_num=0]Epoch 26:  79%|███████▊  | 100/127 [00:20<00:05,  4.79it/s, loss=0.744, v_num=0]Epoch 26:  79%|███████▊  | 100/127 [00:20<00:05,  4.77it/s, loss=0.721, v_num=0]Epoch 26:  94%|█████████▍| 120/127 [00:24<00:01,  4.82it/s, loss=0.721, v_num=0]Epoch 26:  94%|█████████▍| 120/127 [00:24<00:01,  4.81it/s, loss=0.743, v_num=0]
+Validation: 0it [00:00, ?it/s][A
+Validation:   0%|          | 0/7 [00:00<?, ?it/s][A
+Validation DataLoader 0:   0%|          | 0/7 [00:00<?, ?it/s][A
+Validation DataLoader 0: 100%|██████████| 7/7 [00:00<00:00,  8.37it/s][AEpoch 26: 100%|██████████| 127/127 [00:26<00:00,  4.77it/s, loss=0.743, v_num=0]Epoch 26: 100%|██████████| 127/127 [00:26<00:00,  4.77it/s, loss=0.743, v_num=0]
+                                                                      [AEpoch 26: 100%|██████████| 127/127 [00:26<00:00,  4.77it/s, loss=0.743, v_num=0]Epoch 26, global step 3240: 'val/CER' was not in top 1
+Epoch 26:   0%|          | 0/127 [00:00<?, ?it/s, loss=0.743, v_num=0]          Epoch 27:   0%|          | 0/127 [00:00<?, ?it/s, loss=0.743, v_num=0]Epoch 27:  16%|█▌        | 20/127 [00:04<00:24,  4.31it/s, loss=0.743, v_num=0]Epoch 27:  16%|█▌        | 20/127 [00:04<00:25,  4.22it/s, loss=0.682, v_num=0]Epoch 27:  31%|███▏      | 40/127 [00:08<00:18,  4.62it/s, loss=0.682, v_num=0]Epoch 27:  31%|███▏      | 40/127 [00:08<00:19,  4.57it/s, loss=0.723, v_num=0]Epoch 27:  47%|████▋     | 60/127 [00:12<00:14,  4.74it/s, loss=0.723, v_num=0]Epoch 27:  47%|████▋     | 60/127 [00:12<00:14,  4.70it/s, loss=0.685, v_num=0]Epoch 27:  63%|██████▎   | 80/127 [00:16<00:09,  4.80it/s, loss=0.685, v_num=0]Epoch 27:  63%|██████▎   | 80/127 [00:16<00:09,  4.77it/s, loss=0.695, v_num=0]Epoch 27:  79%|███████▊  | 100/127 [00:20<00:05,  4.83it/s, loss=0.695, v_num=0]Epoch 27:  79%|███████▊  | 100/127 [00:20<00:05,  4.81it/s, loss=0.66, v_num=0] Epoch 27:  94%|█████████▍| 120/127 [00:24<00:01,  4.86it/s, loss=0.66, v_num=0]Epoch 27:  94%|█████████▍| 120/127 [00:24<00:01,  4.84it/s, loss=0.698, v_num=0]
+Validation: 0it [00:00, ?it/s][A
+Validation:   0%|          | 0/7 [00:00<?, ?it/s][A
+Validation DataLoader 0:   0%|          | 0/7 [00:00<?, ?it/s][A
+Validation DataLoader 0: 100%|██████████| 7/7 [00:00<00:00,  7.16it/s][AEpoch 27: 100%|██████████| 127/127 [00:26<00:00,  4.80it/s, loss=0.698, v_num=0]Epoch 27: 100%|██████████| 127/127 [00:26<00:00,  4.80it/s, loss=0.698, v_num=0]
+                                                                      [AEpoch 27: 100%|██████████| 127/127 [00:26<00:00,  4.80it/s, loss=0.698, v_num=0]Epoch 27, global step 3360: 'val/CER' reached 29.64112 (best 29.64112), saving model to '/content/drive/MyDrive/emg2qwerty_runs/solo_freq_gain/checkpoints/epoch=27-step=3360.ckpt' as top 1
+Epoch 27:   0%|          | 0/127 [00:00<?, ?it/s, loss=0.698, v_num=0]          Epoch 28:   0%|          | 0/127 [00:00<?, ?it/s, loss=0.698, v_num=0]Epoch 28:  16%|█▌        | 20/127 [00:04<00:25,  4.25it/s, loss=0.698, v_num=0]Epoch 28:  16%|█▌        | 20/127 [00:04<00:25,  4.16it/s, loss=0.647, v_num=0]Epoch 28:  31%|███▏      | 40/127 [00:08<00:18,  4.58it/s, loss=0.647, v_num=0]Epoch 28:  31%|███▏      | 40/127 [00:08<00:19,  4.53it/s, loss=0.631, v_num=0]Epoch 28:  47%|████▋     | 60/127 [00:12<00:14,  4.70it/s, loss=0.631, v_num=0]Epoch 28:  47%|████▋     | 60/127 [00:12<00:14,  4.66it/s, loss=0.642, v_num=0]Epoch 28:  63%|██████▎   | 80/127 [00:16<00:09,  4.76it/s, loss=0.642, v_num=0]Epoch 28:  63%|██████▎   | 80/127 [00:16<00:09,  4.73it/s, loss=0.663, v_num=0]Epoch 28:  79%|███████▊  | 100/127 [00:20<00:05,  4.79it/s, loss=0.663, v_num=0]Epoch 28:  79%|███████▊  | 100/127 [00:20<00:05,  4.77it/s, loss=0.646, v_num=0]Epoch 28:  94%|█████████▍| 120/127 [00:24<00:01,  4.82it/s, loss=0.646, v_num=0]Epoch 28:  94%|█████████▍| 120/127 [00:24<00:01,  4.80it/s, loss=0.665, v_num=0]
+Validation: 0it [00:00, ?it/s][A
+Validation:   0%|          | 0/7 [00:00<?, ?it/s][A
+Validation DataLoader 0:   0%|          | 0/7 [00:00<?, ?it/s][A
+Validation DataLoader 0: 100%|██████████| 7/7 [00:00<00:00,  7.99it/s][AEpoch 28: 100%|██████████| 127/127 [00:26<00:00,  4.76it/s, loss=0.665, v_num=0]Epoch 28: 100%|██████████| 127/127 [00:26<00:00,  4.76it/s, loss=0.665, v_num=0]
+                                                                      [AEpoch 28: 100%|██████████| 127/127 [00:26<00:00,  4.76it/s, loss=0.665, v_num=0]Epoch 28, global step 3480: 'val/CER' reached 29.30882 (best 29.30882), saving model to '/content/drive/MyDrive/emg2qwerty_runs/solo_freq_gain/checkpoints/epoch=28-step=3480.ckpt' as top 1
+Epoch 28:   0%|          | 0/127 [00:00<?, ?it/s, loss=0.665, v_num=0]          Epoch 29:   0%|          | 0/127 [00:00<?, ?it/s, loss=0.665, v_num=0]Epoch 29:  16%|█▌        | 20/127 [00:04<00:25,  4.21it/s, loss=0.665, v_num=0]Epoch 29:  16%|█▌        | 20/127 [00:04<00:25,  4.12it/s, loss=0.619, v_num=0]Epoch 29:  31%|███▏      | 40/127 [00:08<00:19,  4.57it/s, loss=0.619, v_num=0]Epoch 29:  31%|███▏      | 40/127 [00:08<00:19,  4.52it/s, loss=0.644, v_num=0]Epoch 29:  47%|████▋     | 60/127 [00:12<00:14,  4.70it/s, loss=0.644, v_num=0]Epoch 29:  47%|████▋     | 60/127 [00:12<00:14,  4.66it/s, loss=0.625, v_num=0]Epoch 29:  63%|██████▎   | 80/127 [00:16<00:09,  4.76it/s, loss=0.625, v_num=0]Epoch 29:  63%|██████▎   | 80/127 [00:16<00:09,  4.73it/s, loss=0.591, v_num=0]Epoch 29:  79%|███████▊  | 100/127 [00:20<00:05,  4.80it/s, loss=0.591, v_num=0]Epoch 29:  79%|███████▊  | 100/127 [00:20<00:05,  4.78it/s, loss=0.623, v_num=0]Epoch 29:  94%|█████████▍| 120/127 [00:24<00:01,  4.83it/s, loss=0.623, v_num=0]Epoch 29:  94%|█████████▍| 120/127 [00:24<00:01,  4.82it/s, loss=0.601, v_num=0]
+Validation: 0it [00:00, ?it/s][A
+Validation:   0%|          | 0/7 [00:00<?, ?it/s][A
+Validation DataLoader 0:   0%|          | 0/7 [00:00<?, ?it/s][A
+Validation DataLoader 0: 100%|██████████| 7/7 [00:00<00:00,  7.47it/s][AEpoch 29: 100%|██████████| 127/127 [00:26<00:00,  4.78it/s, loss=0.601, v_num=0]Epoch 29: 100%|██████████| 127/127 [00:26<00:00,  4.78it/s, loss=0.601, v_num=0]
+                                                                      [AEpoch 29: 100%|██████████| 127/127 [00:26<00:00,  4.78it/s, loss=0.601, v_num=0]Epoch 29, global step 3600: 'val/CER' was not in top 1
+Epoch 29:   0%|          | 0/127 [00:00<?, ?it/s, loss=0.601, v_num=0]          Epoch 30:   0%|          | 0/127 [00:00<?, ?it/s, loss=0.601, v_num=0]Epoch 30:  16%|█▌        | 20/127 [00:04<00:24,  4.33it/s, loss=0.601, v_num=0]Epoch 30:  16%|█▌        | 20/127 [00:04<00:25,  4.24it/s, loss=0.603, v_num=0]Epoch 30:  31%|███▏      | 40/127 [00:08<00:18,  4.64it/s, loss=0.603, v_num=0]Epoch 30:  31%|███▏      | 40/127 [00:08<00:18,  4.59it/s, loss=0.576, v_num=0]Epoch 30:  47%|████▋     | 60/127 [00:12<00:14,  4.75it/s, loss=0.576, v_num=0]Epoch 30:  47%|████▋     | 60/127 [00:12<00:14,  4.71it/s, loss=0.589, v_num=0]Epoch 30:  63%|██████▎   | 80/127 [00:16<00:09,  4.80it/s, loss=0.589, v_num=0]Epoch 30:  63%|██████▎   | 80/127 [00:16<00:09,  4.77it/s, loss=0.579, v_num=0]Epoch 30:  79%|███████▊  | 100/127 [00:20<00:05,  4.83it/s, loss=0.579, v_num=0]Epoch 30:  79%|███████▊  | 100/127 [00:20<00:05,  4.81it/s, loss=0.574, v_num=0]Epoch 30:  94%|█████████▍| 120/127 [00:24<00:01,  4.86it/s, loss=0.574, v_num=0]Epoch 30:  94%|█████████▍| 120/127 [00:24<00:01,  4.84it/s, loss=0.593, v_num=0]
+Validation: 0it [00:00, ?it/s][A
+Validation:   0%|          | 0/7 [00:00<?, ?it/s][A
+Validation DataLoader 0:   0%|          | 0/7 [00:00<?, ?it/s][A
+Validation DataLoader 0: 100%|██████████| 7/7 [00:00<00:00,  7.18it/s][AEpoch 30: 100%|██████████| 127/127 [00:26<00:00,  4.78it/s, loss=0.593, v_num=0]Epoch 30: 100%|██████████| 127/127 [00:26<00:00,  4.78it/s, loss=0.593, v_num=0]
+                                                                      [AEpoch 30: 100%|██████████| 127/127 [00:26<00:00,  4.78it/s, loss=0.593, v_num=0]Epoch 30, global step 3720: 'val/CER' reached 28.99867 (best 28.99867), saving model to '/content/drive/MyDrive/emg2qwerty_runs/solo_freq_gain/checkpoints/epoch=30-step=3720.ckpt' as top 1
+Epoch 30:   0%|          | 0/127 [00:00<?, ?it/s, loss=0.593, v_num=0]          Epoch 31:   0%|          | 0/127 [00:00<?, ?it/s, loss=0.593, v_num=0]Epoch 31:  16%|█▌        | 20/127 [00:04<00:24,  4.29it/s, loss=0.593, v_num=0]Epoch 31:  16%|█▌        | 20/127 [00:04<00:25,  4.20it/s, loss=0.55, v_num=0] Epoch 31:  31%|███▏      | 40/127 [00:08<00:18,  4.61it/s, loss=0.55, v_num=0]Epoch 31:  31%|███▏      | 40/127 [00:08<00:19,  4.56it/s, loss=0.539, v_num=0]Epoch 31:  47%|████▋     | 60/127 [00:12<00:14,  4.72it/s, loss=0.539, v_num=0]Epoch 31:  47%|████▋     | 60/127 [00:12<00:14,  4.68it/s, loss=0.548, v_num=0]Epoch 31:  63%|██████▎   | 80/127 [00:16<00:09,  4.78it/s, loss=0.548, v_num=0]Epoch 31:  63%|██████▎   | 80/127 [00:16<00:09,  4.75it/s, loss=0.575, v_num=0]Epoch 31:  79%|███████▊  | 100/127 [00:20<00:05,  4.82it/s, loss=0.575, v_num=0]Epoch 31:  79%|███████▊  | 100/127 [00:20<00:05,  4.79it/s, loss=0.537, v_num=0]Epoch 31:  94%|█████████▍| 120/127 [00:24<00:01,  4.85it/s, loss=0.537, v_num=0]Epoch 31:  94%|█████████▍| 120/127 [00:24<00:01,  4.83it/s, loss=0.553, v_num=0]
+Validation: 0it [00:00, ?it/s][A
+Validation:   0%|          | 0/7 [00:00<?, ?it/s][A
+Validation DataLoader 0:   0%|          | 0/7 [00:00<?, ?it/s][A
+Validation DataLoader 0: 100%|██████████| 7/7 [00:00<00:00,  7.08it/s][AEpoch 31: 100%|██████████| 127/127 [00:26<00:00,  4.79it/s, loss=0.553, v_num=0]Epoch 31: 100%|██████████| 127/127 [00:26<00:00,  4.79it/s, loss=0.553, v_num=0]
+                                                                      [AEpoch 31: 100%|██████████| 127/127 [00:26<00:00,  4.79it/s, loss=0.553, v_num=0]Epoch 31, global step 3840: 'val/CER' was not in top 1
+Epoch 31:   0%|          | 0/127 [00:00<?, ?it/s, loss=0.553, v_num=0]          Epoch 32:   0%|          | 0/127 [00:00<?, ?it/s, loss=0.553, v_num=0]Epoch 32:  16%|█▌        | 20/127 [00:04<00:25,  4.27it/s, loss=0.553, v_num=0]Epoch 32:  16%|█▌        | 20/127 [00:04<00:25,  4.18it/s, loss=0.556, v_num=0]Epoch 32:  31%|███▏      | 40/127 [00:08<00:18,  4.60it/s, loss=0.556, v_num=0]Epoch 32:  31%|███▏      | 40/127 [00:08<00:19,  4.55it/s, loss=0.532, v_num=0]Epoch 32:  47%|████▋     | 60/127 [00:12<00:14,  4.71it/s, loss=0.532, v_num=0]Epoch 32:  47%|████▋     | 60/127 [00:12<00:14,  4.68it/s, loss=0.514, v_num=0]Epoch 32:  63%|██████▎   | 80/127 [00:16<00:09,  4.78it/s, loss=0.514, v_num=0]Epoch 32:  63%|██████▎   | 80/127 [00:16<00:09,  4.75it/s, loss=0.523, v_num=0]Epoch 32:  79%|███████▊  | 100/127 [00:20<00:05,  4.81it/s, loss=0.523, v_num=0]Epoch 32:  79%|███████▊  | 100/127 [00:20<00:05,  4.79it/s, loss=0.567, v_num=0]Epoch 32:  94%|█████████▍| 120/127 [00:24<00:01,  4.84it/s, loss=0.567, v_num=0]Epoch 32:  94%|█████████▍| 120/127 [00:24<00:01,  4.82it/s, loss=0.537, v_num=0]
+Validation: 0it [00:00, ?it/s][A
+Validation:   0%|          | 0/7 [00:00<?, ?it/s][A
+Validation DataLoader 0:   0%|          | 0/7 [00:00<?, ?it/s][A
+Validation DataLoader 0: 100%|██████████| 7/7 [00:00<00:00,  8.42it/s][AEpoch 32: 100%|██████████| 127/127 [00:26<00:00,  4.81it/s, loss=0.537, v_num=0]Epoch 32: 100%|██████████| 127/127 [00:26<00:00,  4.81it/s, loss=0.537, v_num=0]
+                                                                      [AEpoch 32: 100%|██████████| 127/127 [00:26<00:00,  4.81it/s, loss=0.537, v_num=0]Epoch 32, global step 3960: 'val/CER' reached 28.86575 (best 28.86575), saving model to '/content/drive/MyDrive/emg2qwerty_runs/solo_freq_gain/checkpoints/epoch=32-step=3960.ckpt' as top 1
+Epoch 32:   0%|          | 0/127 [00:00<?, ?it/s, loss=0.537, v_num=0]          Epoch 33:   0%|          | 0/127 [00:00<?, ?it/s, loss=0.537, v_num=0]Epoch 33:  16%|█▌        | 20/127 [00:04<00:25,  4.23it/s, loss=0.537, v_num=0]Epoch 33:  16%|█▌        | 20/127 [00:04<00:25,  4.15it/s, loss=0.498, v_num=0]Epoch 33:  31%|███▏      | 40/127 [00:08<00:18,  4.58it/s, loss=0.498, v_num=0]Epoch 33:  31%|███▏      | 40/127 [00:08<00:19,  4.53it/s, loss=0.5, v_num=0]  Epoch 33:  47%|████▋     | 60/127 [00:12<00:14,  4.69it/s, loss=0.5, v_num=0]Epoch 33:  47%|████▋     | 60/127 [00:12<00:14,  4.65it/s, loss=0.505, v_num=0]Epoch 33:  63%|██████▎   | 80/127 [00:16<00:09,  4.75it/s, loss=0.505, v_num=0]Epoch 33:  63%|██████▎   | 80/127 [00:16<00:09,  4.72it/s, loss=0.51, v_num=0] Epoch 33:  79%|███████▊  | 100/127 [00:20<00:05,  4.79it/s, loss=0.51, v_num=0]Epoch 33:  79%|███████▊  | 100/127 [00:20<00:05,  4.77it/s, loss=0.512, v_num=0]Epoch 33:  94%|█████████▍| 120/127 [00:24<00:01,  4.82it/s, loss=0.512, v_num=0]Epoch 33:  94%|█████████▍| 120/127 [00:24<00:01,  4.81it/s, loss=0.505, v_num=0]
+Validation: 0it [00:00, ?it/s][A
+Validation:   0%|          | 0/7 [00:00<?, ?it/s][A
+Validation DataLoader 0:   0%|          | 0/7 [00:00<?, ?it/s][A
+Validation DataLoader 0: 100%|██████████| 7/7 [00:00<00:00,  7.17it/s][AEpoch 33: 100%|██████████| 127/127 [00:26<00:00,  4.77it/s, loss=0.505, v_num=0]Epoch 33: 100%|██████████| 127/127 [00:26<00:00,  4.76it/s, loss=0.505, v_num=0]
+                                                                      [AEpoch 33: 100%|██████████| 127/127 [00:26<00:00,  4.76it/s, loss=0.505, v_num=0]Epoch 33, global step 4080: 'val/CER' reached 28.44484 (best 28.44484), saving model to '/content/drive/MyDrive/emg2qwerty_runs/solo_freq_gain/checkpoints/epoch=33-step=4080.ckpt' as top 1
+Epoch 33:   0%|          | 0/127 [00:00<?, ?it/s, loss=0.505, v_num=0]          Epoch 34:   0%|          | 0/127 [00:00<?, ?it/s, loss=0.505, v_num=0]Epoch 34:  16%|█▌        | 20/127 [00:04<00:25,  4.21it/s, loss=0.505, v_num=0]Epoch 34:  16%|█▌        | 20/127 [00:04<00:25,  4.12it/s, loss=0.476, v_num=0]Epoch 34:  31%|███▏      | 40/127 [00:08<00:19,  4.56it/s, loss=0.476, v_num=0]Epoch 34:  31%|███▏      | 40/127 [00:08<00:19,  4.51it/s, loss=0.49, v_num=0] Epoch 34:  47%|████▋     | 60/127 [00:12<00:14,  4.69it/s, loss=0.49, v_num=0]Epoch 34:  47%|████▋     | 60/127 [00:12<00:14,  4.65it/s, loss=0.473, v_num=0]Epoch 34:  63%|██████▎   | 80/127 [00:16<00:09,  4.76it/s, loss=0.473, v_num=0]Epoch 34:  63%|██████▎   | 80/127 [00:16<00:09,  4.73it/s, loss=0.504, v_num=0]Epoch 34:  79%|███████▊  | 100/127 [00:20<00:05,  4.79it/s, loss=0.504, v_num=0]Epoch 34:  79%|███████▊  | 100/127 [00:20<00:05,  4.77it/s, loss=0.523, v_num=0]Epoch 34:  94%|█████████▍| 120/127 [00:24<00:01,  4.82it/s, loss=0.523, v_num=0]Epoch 34:  94%|█████████▍| 120/127 [00:24<00:01,  4.80it/s, loss=0.486, v_num=0]
+Validation: 0it [00:00, ?it/s][A
+Validation:   0%|          | 0/7 [00:00<?, ?it/s][A
+Validation DataLoader 0:   0%|          | 0/7 [00:00<?, ?it/s][A
+Validation DataLoader 0: 100%|██████████| 7/7 [00:00<00:00,  8.10it/s][AEpoch 34: 100%|██████████| 127/127 [00:26<00:00,  4.79it/s, loss=0.486, v_num=0]Epoch 34: 100%|██████████| 127/127 [00:26<00:00,  4.79it/s, loss=0.486, v_num=0]
+                                                                      [AEpoch 34: 100%|██████████| 127/127 [00:26<00:00,  4.79it/s, loss=0.486, v_num=0]Epoch 34, global step 4200: 'val/CER' was not in top 1
+Epoch 34:   0%|          | 0/127 [00:00<?, ?it/s, loss=0.486, v_num=0]          Epoch 35:   0%|          | 0/127 [00:00<?, ?it/s, loss=0.486, v_num=0]Epoch 35:  16%|█▌        | 20/127 [00:04<00:25,  4.26it/s, loss=0.486, v_num=0]Epoch 35:  16%|█▌        | 20/127 [00:04<00:25,  4.16it/s, loss=0.449, v_num=0]Epoch 35:  31%|███▏      | 40/127 [00:08<00:19,  4.57it/s, loss=0.449, v_num=0]Epoch 35:  31%|███▏      | 40/127 [00:08<00:19,  4.52it/s, loss=0.489, v_num=0]Epoch 35:  47%|████▋     | 60/127 [00:12<00:14,  4.69it/s, loss=0.489, v_num=0]Epoch 35:  47%|████▋     | 60/127 [00:12<00:14,  4.65it/s, loss=0.462, v_num=0]Epoch 35:  63%|██████▎   | 80/127 [00:16<00:09,  4.76it/s, loss=0.462, v_num=0]Epoch 35:  63%|██████▎   | 80/127 [00:16<00:09,  4.73it/s, loss=0.461, v_num=0]Epoch 35:  79%|███████▊  | 100/127 [00:20<00:05,  4.80it/s, loss=0.461, v_num=0]Epoch 35:  79%|███████▊  | 100/127 [00:20<00:05,  4.77it/s, loss=0.48, v_num=0] Epoch 35:  94%|█████████▍| 120/127 [00:24<00:01,  4.83it/s, loss=0.48, v_num=0]Epoch 35:  94%|█████████▍| 120/127 [00:24<00:01,  4.81it/s, loss=0.459, v_num=0]
+Validation: 0it [00:00, ?it/s][A
+Validation:   0%|          | 0/7 [00:00<?, ?it/s][A
+Validation DataLoader 0:   0%|          | 0/7 [00:00<?, ?it/s][A
+Validation DataLoader 0: 100%|██████████| 7/7 [00:00<00:00,  7.91it/s][AEpoch 35: 100%|██████████| 127/127 [00:26<00:00,  4.78it/s, loss=0.459, v_num=0]Epoch 35: 100%|██████████| 127/127 [00:26<00:00,  4.78it/s, loss=0.459, v_num=0]
+                                                                      [AEpoch 35: 100%|██████████| 127/127 [00:26<00:00,  4.78it/s, loss=0.459, v_num=0]Epoch 35, global step 4320: 'val/CER' reached 28.42269 (best 28.42269), saving model to '/content/drive/MyDrive/emg2qwerty_runs/solo_freq_gain/checkpoints/epoch=35-step=4320.ckpt' as top 1
+Epoch 35:   0%|          | 0/127 [00:00<?, ?it/s, loss=0.459, v_num=0]          Epoch 36:   0%|          | 0/127 [00:00<?, ?it/s, loss=0.459, v_num=0]Epoch 36:  16%|█▌        | 20/127 [00:04<00:24,  4.28it/s, loss=0.459, v_num=0]Epoch 36:  16%|█▌        | 20/127 [00:04<00:25,  4.19it/s, loss=0.468, v_num=0]Epoch 36:  31%|███▏      | 40/127 [00:08<00:18,  4.60it/s, loss=0.468, v_num=0]Epoch 36:  31%|███▏      | 40/127 [00:08<00:19,  4.54it/s, loss=0.455, v_num=0]Epoch 36:  47%|████▋     | 60/127 [00:12<00:14,  4.72it/s, loss=0.455, v_num=0]Epoch 36:  47%|████▋     | 60/127 [00:12<00:14,  4.68it/s, loss=0.465, v_num=0]Epoch 36:  63%|██████▎   | 80/127 [00:16<00:09,  4.78it/s, loss=0.465, v_num=0]Epoch 36:  63%|██████▎   | 80/127 [00:16<00:09,  4.75it/s, loss=0.458, v_num=0]Epoch 36:  79%|███████▊  | 100/127 [00:20<00:05,  4.82it/s, loss=0.458, v_num=0]Epoch 36:  79%|███████▊  | 100/127 [00:20<00:05,  4.79it/s, loss=0.486, v_num=0]Epoch 36:  94%|█████████▍| 120/127 [00:24<00:01,  4.84it/s, loss=0.486, v_num=0]Epoch 36:  94%|█████████▍| 120/127 [00:24<00:01,  4.82it/s, loss=0.481, v_num=0]
+Validation: 0it [00:00, ?it/s][A
+Validation:   0%|          | 0/7 [00:00<?, ?it/s][A
+Validation DataLoader 0:   0%|          | 0/7 [00:00<?, ?it/s][A
+Validation DataLoader 0: 100%|██████████| 7/7 [00:00<00:00,  8.93it/s][AEpoch 36: 100%|██████████| 127/127 [00:26<00:00,  4.80it/s, loss=0.481, v_num=0]Epoch 36: 100%|██████████| 127/127 [00:26<00:00,  4.80it/s, loss=0.481, v_num=0]
+                                                                      [AEpoch 36: 100%|██████████| 127/127 [00:26<00:00,  4.80it/s, loss=0.481, v_num=0]Epoch 36, global step 4440: 'val/CER' was not in top 1
+Epoch 36:   0%|          | 0/127 [00:00<?, ?it/s, loss=0.481, v_num=0]          Epoch 37:   0%|          | 0/127 [00:00<?, ?it/s, loss=0.481, v_num=0]Epoch 37:  16%|█▌        | 20/127 [00:04<00:25,  4.23it/s, loss=0.481, v_num=0]Epoch 37:  16%|█▌        | 20/127 [00:04<00:25,  4.14it/s, loss=0.461, v_num=0]Epoch 37:  31%|███▏      | 40/127 [00:08<00:19,  4.57it/s, loss=0.461, v_num=0]Epoch 37:  31%|███▏      | 40/127 [00:08<00:19,  4.51it/s, loss=0.452, v_num=0]Epoch 37:  47%|████▋     | 60/127 [00:12<00:14,  4.70it/s, loss=0.452, v_num=0]Epoch 37:  47%|████▋     | 60/127 [00:12<00:14,  4.67it/s, loss=0.468, v_num=0]Epoch 37:  63%|██████▎   | 80/127 [00:16<00:09,  4.76it/s, loss=0.468, v_num=0]Epoch 37:  63%|██████▎   | 80/127 [00:16<00:09,  4.73it/s, loss=0.438, v_num=0]Epoch 37:  79%|███████▊  | 100/127 [00:20<00:05,  4.80it/s, loss=0.438, v_num=0]Epoch 37:  79%|███████▊  | 100/127 [00:20<00:05,  4.78it/s, loss=0.458, v_num=0]Epoch 37:  94%|█████████▍| 120/127 [00:24<00:01,  4.83it/s, loss=0.458, v_num=0]Epoch 37:  94%|█████████▍| 120/127 [00:24<00:01,  4.81it/s, loss=0.449, v_num=0]
+Validation: 0it [00:00, ?it/s][A
+Validation:   0%|          | 0/7 [00:00<?, ?it/s][A
+Validation DataLoader 0:   0%|          | 0/7 [00:00<?, ?it/s][A
+Validation DataLoader 0: 100%|██████████| 7/7 [00:00<00:00,  7.63it/s][AEpoch 37: 100%|██████████| 127/127 [00:26<00:00,  4.78it/s, loss=0.449, v_num=0]Epoch 37: 100%|██████████| 127/127 [00:26<00:00,  4.78it/s, loss=0.449, v_num=0]
+                                                                      [AEpoch 37: 100%|██████████| 127/127 [00:26<00:00,  4.78it/s, loss=0.449, v_num=0]Epoch 37, global step 4560: 'val/CER' was not in top 1
+Epoch 37:   0%|          | 0/127 [00:00<?, ?it/s, loss=0.449, v_num=0]          Epoch 38:   0%|          | 0/127 [00:00<?, ?it/s, loss=0.449, v_num=0]Epoch 38:  16%|█▌        | 20/127 [00:04<00:25,  4.21it/s, loss=0.449, v_num=0]Epoch 38:  16%|█▌        | 20/127 [00:04<00:25,  4.12it/s, loss=0.446, v_num=0]Epoch 38:  31%|███▏      | 40/127 [00:08<00:19,  4.56it/s, loss=0.446, v_num=0]Epoch 38:  31%|███▏      | 40/127 [00:08<00:19,  4.51it/s, loss=0.471, v_num=0]Epoch 38:  47%|████▋     | 60/127 [00:12<00:14,  4.69it/s, loss=0.471, v_num=0]Epoch 38:  47%|████▋     | 60/127 [00:12<00:14,  4.65it/s, loss=0.45, v_num=0] Epoch 38:  63%|██████▎   | 80/127 [00:16<00:09,  4.75it/s, loss=0.45, v_num=0]Epoch 38:  63%|██████▎   | 80/127 [00:16<00:09,  4.72it/s, loss=0.432, v_num=0]Epoch 38:  79%|███████▊  | 100/127 [00:20<00:05,  4.79it/s, loss=0.432, v_num=0]Epoch 38:  79%|███████▊  | 100/127 [00:20<00:05,  4.77it/s, loss=0.439, v_num=0]Epoch 38:  94%|█████████▍| 120/127 [00:24<00:01,  4.83it/s, loss=0.439, v_num=0]Epoch 38:  94%|█████████▍| 120/127 [00:24<00:01,  4.81it/s, loss=0.456, v_num=0]
+Validation: 0it [00:00, ?it/s][A
+Validation:   0%|          | 0/7 [00:00<?, ?it/s][A
+Validation DataLoader 0:   0%|          | 0/7 [00:00<?, ?it/s][A
+Validation DataLoader 0: 100%|██████████| 7/7 [00:00<00:00,  8.52it/s][AEpoch 38: 100%|██████████| 127/127 [00:26<00:00,  4.79it/s, loss=0.456, v_num=0]Epoch 38: 100%|██████████| 127/127 [00:26<00:00,  4.79it/s, loss=0.456, v_num=0]
+                                                                      [AEpoch 38: 100%|██████████| 127/127 [00:26<00:00,  4.79it/s, loss=0.456, v_num=0]Epoch 38, global step 4680: 'val/CER' was not in top 1
+Epoch 38:   0%|          | 0/127 [00:00<?, ?it/s, loss=0.456, v_num=0]          Epoch 39:   0%|          | 0/127 [00:00<?, ?it/s, loss=0.456, v_num=0]Epoch 39:  16%|█▌        | 20/127 [00:04<00:25,  4.21it/s, loss=0.456, v_num=0]Epoch 39:  16%|█▌        | 20/127 [00:04<00:25,  4.12it/s, loss=0.448, v_num=0]Epoch 39:  31%|███▏      | 40/127 [00:08<00:19,  4.56it/s, loss=0.448, v_num=0]Epoch 39:  31%|███▏      | 40/127 [00:08<00:19,  4.51it/s, loss=0.433, v_num=0]Epoch 39:  47%|████▋     | 60/127 [00:12<00:14,  4.69it/s, loss=0.433, v_num=0]Epoch 39:  47%|████▋     | 60/127 [00:12<00:14,  4.65it/s, loss=0.461, v_num=0]Epoch 39:  63%|██████▎   | 80/127 [00:16<00:09,  4.75it/s, loss=0.461, v_num=0]Epoch 39:  63%|██████▎   | 80/127 [00:16<00:09,  4.72it/s, loss=0.461, v_num=0]Epoch 39:  79%|███████▊  | 100/127 [00:20<00:05,  4.78it/s, loss=0.461, v_num=0]Epoch 39:  79%|███████▊  | 100/127 [00:21<00:05,  4.76it/s, loss=0.451, v_num=0]Epoch 39:  94%|█████████▍| 120/127 [00:24<00:01,  4.82it/s, loss=0.451, v_num=0]Epoch 39:  94%|█████████▍| 120/127 [00:24<00:01,  4.80it/s, loss=0.456, v_num=0]
+Validation: 0it [00:00, ?it/s][A
+Validation:   0%|          | 0/7 [00:00<?, ?it/s][A
+Validation DataLoader 0:   0%|          | 0/7 [00:00<?, ?it/s][A
+Validation DataLoader 0: 100%|██████████| 7/7 [00:00<00:00,  8.62it/s][AEpoch 39: 100%|██████████| 127/127 [00:26<00:00,  4.78it/s, loss=0.456, v_num=0]Epoch 39: 100%|██████████| 127/127 [00:26<00:00,  4.78it/s, loss=0.456, v_num=0]
+                                                                      [AEpoch 39: 100%|██████████| 127/127 [00:26<00:00,  4.78it/s, loss=0.456, v_num=0]Epoch 39, global step 4800: 'val/CER' was not in top 1
+`Trainer.fit` stopped: `max_epochs=40` reached.
+Epoch 39: 100%|██████████| 127/127 [00:26<00:00,  4.74it/s, loss=0.456, v_num=0]LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0]
+
+Validation: 0it [00:00, ?it/s]Validation:   0%|          | 0/7 [00:00<?, ?it/s]Validation DataLoader 0:   0%|          | 0/7 [00:00<?, ?it/s]Validation DataLoader 0: 100%|██████████| 7/7 [00:00<00:00,  8.78it/s]Validation DataLoader 0: 100%|██████████| 7/7 [00:00<00:00,  8.68it/s]
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃  Runningstage.validating  ┃                           ┃
+┃          metric           ┃       DataLoader 0        ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
+│          val/CER          │    28.422685623168945     │
+│          val/DER          │     3.699601173400879     │
+│          val/IER          │     10.34559154510498     │
+│          val/SER          │     14.37749195098877     │
+│         val/loss          │    1.0159873962402344     │
+└───────────────────────────┴───────────────────────────┘
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0]
+Testing: 0it [00:00, ?it/s]Testing:   0%|          | 0/1 [00:00<?, ?it/s]Testing DataLoader 0:   0%|          | 0/1 [00:00<?, ?it/s]Testing DataLoader 0: 100%|██████████| 1/1 [00:01<00:00,  1.64s/it]Testing DataLoader 0: 100%|██████████| 1/1 [00:01<00:00,  1.64s/it]
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃   Runningstage.testing    ┃                           ┃
+┃          metric           ┃       DataLoader 0        ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
+│         test/CER          │    28.917224884033203     │
+│         test/DER          │    2.3557381629943848     │
+│         test/IER          │    10.806138038635254     │
+│         test/SER          │    15.755349159240723     │
+│         test/loss         │    1.0254582166671753     │
+└───────────────────────────┴───────────────────────────┘
+{'val_metrics': [{'val/loss': 1.0159873962402344,
+                  'val/CER': 28.422685623168945,
+                  'val/IER': 10.34559154510498,
+                  'val/DER': 3.699601173400879,
+                  'val/SER': 14.37749195098877}],
+ 'test_metrics': [{'test/loss': 1.0254582166671753,
+                   'test/CER': 28.917224884033203,
+                   'test/IER': 10.806138038635254,
+                   'test/DER': 2.3557381629943848,
+                   'test/SER': 15.755349159240723}],
+ 'best_checkpoint': '/content/drive/MyDrive/emg2qwerty_runs/solo_freq_gain/checkpoints/epoch=35-step=4320.ckpt'}

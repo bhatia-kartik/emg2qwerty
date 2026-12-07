@@ -1,0 +1,7 @@
+- user=single_user
+- trainer.accelerator=gpu
+- trainer.devices=1
+- trainer.max_epochs=40
+- dataset.root=/content/data
+- callbacks.1.save_last=false
+- transforms=solo_spec_channel_dropout
