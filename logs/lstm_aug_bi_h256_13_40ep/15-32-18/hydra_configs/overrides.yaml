@@ -1,0 +1,8 @@
+- model=lstm_ctc
+- user=single_user
+- transforms=aug_time_stretch
+- trainer.accelerator=gpu
+- trainer.devices=1
+- trainer.max_epochs=1
+- +trainer.limit_train_batches=5
+- +trainer.limit_val_batches=2

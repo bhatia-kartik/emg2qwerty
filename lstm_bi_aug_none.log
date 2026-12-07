@@ -1,0 +1,1 @@
+run_aug_queue.sh: line 19: hydra.run.dir=logs/lstm_bi_aug_none: No such file or directory
